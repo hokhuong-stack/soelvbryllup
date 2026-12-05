@@ -391,7 +391,7 @@
   <audio id="bgMusic" src="musik.mp3" loop preload="auto" playsinline></audio>
 
   <!-- =========================================================================
-       FAST TOP-BAR (MUSIK, SE KUVERT IGEN, REDIGER KORT)
+       FAST TOP-BAR (MUSIK & SE KUVERT IGEN)
        ========================================================================= -->
   <header class="fixed top-0 left-0 right-0 z-[70] pointer-events-none px-3 pt-3 sm:px-5 sm:pt-4">
     <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
@@ -412,17 +412,6 @@
         <span id="musicLabel">Musik</span>
       </button>
 
-      <!-- Højre side: Se kuvert igen + Rediger kort -->
-      <div class="flex items-center gap-2">
-        <button
-          id="reopenEnvelopeBtn"
-          type="button"
-          class="hidden pointer-events-auto items-center gap-1.5 px-3 py-2 rounded-full bg-ivory/90 backdrop-blur-md border border-silverLight/80 shadow-sm text-charcoal text-xs font-medium hover:bg-white transition"
-        >
-          <span>✉</span>
-          <span class="hidden sm:inline">Se kuvert igen</span>
-          <span class="sm:hidden">Kuvert</span>
-        </button>
       <!-- Højre side: Se kuvert igen -->
       <div class="flex items-center gap-2">
         <button
@@ -724,7 +713,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
                 </svg>
                 <p class="font-serif italic text-base text-charcoal">Stemningsvideo uden lyd</p>
-                <p class="text-[11px] text-silverDark mt-0.5">Uploades som <strong>video.mp4</strong> på GitHub (eller test under Rediger kort)</p>
+                <p class="text-[11px] text-silverDark mt-0.5">Uploades som <strong>video.mp4</strong> på GitHub</p>
               </div>
             </div>
           </div>
@@ -753,12 +742,11 @@
           </div>
         </div>
 
-        <!-- Dato, tidspunkt og lokation -->
+        <!-- Dato og lokation -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
           <div class="rounded-2xl bg-white/75 border border-silverLight/80 p-5 space-y-1.5">
             <p class="text-[11px] uppercase tracking-[0.2em] text-goldDeep font-semibold">Hvornår</p>
             <p id="cardDate" class="font-serif text-2xl font-semibold text-charcoal">Tirsdag d. 20. juli 2027</p>
-            <p id="cardTime" class="text-sm text-silverDark">Kl. 15:00</p>
           </div>
 
           <div class="rounded-2xl bg-white/75 border border-silverLight/80 p-5 space-y-1.5">
@@ -1195,27 +1183,6 @@
         dot.style.setProperty('--dur', (7 + Math.random() * 6).toFixed(1) + 's');
         dot.style.setProperty('--delay', (Math.random() * 6).toFixed(1) + 's');
         container.appendChild(dot);
-      }
-    }
-
-    /**
-     * Åbner og lukker live redigeringsskuffen
-     */
-    function setEditorOpen(open) {
-      const drawer = document.getElementById('editorDrawer');
-      const backdrop = document.getElementById('editorBackdrop');
-      if (!drawer || !backdrop) return;
-
-      if (open) {
-        backdrop.classList.remove('hidden');
-        requestAnimationFrame(() => {
-          drawer.classList.remove('translate-x-full');
-        });
-      } else {
-        drawer.classList.add('translate-x-full');
-        setTimeout(() => {
-          backdrop.classList.add('hidden');
-        }, 280);
       }
     }
 
