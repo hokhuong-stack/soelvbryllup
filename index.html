@@ -1,791 +1,1505 @@
 <!DOCTYPE html>
 <html lang="da">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Anh & Khuong | 25 Års Sølvbryllup</title>
-<!-- Fonts - optimized for mobile -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-    :root {
-        --blue-dark: #101c2e;
-        --blue-main: #1e3a5f;
-        --blue-light: #2c5aa0;
-        --blue-accent: #132742;
-        --blue-text: #0f1f3f;
-        
-        --text-light: #f8fafc;
-        --text-secondary: #94a3b8;
-        
-        /* Sølv- og platindetaljer */
-        --silver-pure: #ffffff;
-        --silver-light: #e2e8f0;
-        --silver-mid: #cbd5e1;
-        --silver-dark: #94a3b8;
-        --silver-border: rgba(226, 232, 240, 0.45);
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Anh &amp; Khuong — Sølvbryllup</title>
 
-        /* Rød voksforsegling farver */
-        --wax-red: #c0392b;
-        --wax-red-dark: #962d22;
-        --wax-red-light: #e74c3c;
-        
-        /* Mobile-first spacing */
-        --padding-xs: 12px;
-        --padding-sm: 16px;
-        --padding-md: 24px;
-        --padding-lg: 32px;
-    }
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Google Fonts: Elegant kalligrafi, klassisk serif og ren sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FAF8F4',
+            pearl: '#F3EFE7',
+            champagne: '#EAE4D8',
+            silverLight: '#D8DCE2',
+            silverMid: '#9CA3AF',
+            silverDark: '#646C77',
+            charcoal: '#2E3238',
+            goldSoft: '#F5D77F',
+            goldDeep: '#B88928',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Grundlæggende opsætning og iOS Safari touch-optimering */
     * {
-        box-sizing: border-box;
-        -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body, html {
-        margin: 0;
-        padding: 0;
-        min-height: 100vh;
-        background: #080e18;
-        color: var(--text-light);
-        font-family: 'Montserrat', sans-serif;
-        overflow-x: hidden;
-        -webkit-font-smoothing: antialiased;
-        -webkit-text-size-adjust: 100%;
-        text-size-adjust: 100%;
-    }
-
+    html,
     body {
-        overscroll-behavior: none;
+      margin: 0;
+      padding: 0;
+      background-color: #F4F1EA;
+      color: #2E3238;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100dvh;
     }
 
-    /* Background and overlay */
-    .bg-image {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-image: url('baggrund.jpg');
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        z-index: 0;
-        will-change: transform;
+    button {
+      touch-action: manipulation;
+      cursor: pointer;
     }
 
-    .overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(to bottom, rgba(16, 28, 46, 0.3) 0%, rgba(8, 14, 24, 0.6) 100%);
-        z-index: 1;
+    /* Subtil bomuldspapir-tekstur til både konvolut og invitationskort */
+    .paper-texture {
+      background-color: #FAF8F4;
+      background-image:
+        radial-gradient(rgba(148, 155, 166, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 0),
+        linear-gradient(165deg, #FCFBF8 0%, #F5F2EB 55%, #EDE8DE 100%);
+      background-size: 26px 26px, 38px 38px, 100% 100%;
+      background-position: 0 0, 13px 13px, 0 0;
     }
 
-    /* Diskret musikkontrol-knap i hjørnet */
-    .music-toggle {
-        position: fixed;
-        top: max(20px, env(safe-area-inset-top));
-        right: max(20px, env(safe-area-inset-right));
-        z-index: 100;
-        background: rgba(16, 28, 46, 0.8);
-        border: 1px solid var(--silver-border);
-        color: var(--silver-light);
-        padding: 8px 14px;
-        border-radius: 20px;
-        font-size: 0.75rem;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        cursor: pointer;
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        display: none; /* Vises først når kuverten åbnes */
-        align-items: center;
-        gap: 6px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        transition: all 0.3s ease;
+    /* =========================================================================
+       BAROK-GATEFOLD KONVOLUT (100% TÆTSLUTTENDE SØLVBRYLLUP-DESIGN)
+       ========================================================================= */
+    .gatefold-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      overflow: hidden;
+      background: #EFECE4;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
     }
 
-    .music-toggle:hover {
-        background: rgba(30, 58, 95, 0.9);
-        color: #ffffff;
+    .gatefold-cover.is-fading-out {
+      opacity: 0;
+      pointer-events: none;
     }
 
-    /* 3D Envelope Container - Mobile Optimized */
-    .perspective-container {
-        position: relative;
-        z-index: 2;
-        perspective: 1200px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        padding: var(--padding-sm);
-        padding-top: max(var(--padding-sm), env(safe-area-inset-top));
-        padding-bottom: max(var(--padding-sm), env(safe-area-inset-bottom));
+    .gatefold-cover.is-hidden {
+      display: none;
     }
 
-    .envelope-wrapper {
-        position: relative;
-        width: 100%;
-        max-width: 400px;
-        transform-style: preserve-3d;
-        aspect-ratio: 1.4; 
-        margin: 0 auto;
+    /* Venstre og højre tætsluttende barok-døre (50.5% bredde så der aldrig er sprække i midten) */
+    .gatefold-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      border: none;
+      padding: 0;
+      margin: 0;
+      background: linear-gradient(170deg, #F9F7F2 0%, #F1EEE6 52%, #E8E3D9 100%);
+      will-change: transform, opacity;
+      transition: transform 2.4s cubic-bezier(0.22, 0.85, 0.32, 1), opacity 1.1s ease 1.2s;
     }
 
-    /* ===== KLASSISK SØLV & PLATIN KUVERT ===== */
-    
-    /* Envelope Back */
-    .envelope-back {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 100%; 
-        background: 
-            url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E"),
-            linear-gradient(145deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
-        border: 1px solid #cbd5e1;
-        border-radius: 12px; 
-        box-shadow: 
-            0 25px 50px rgba(0, 0, 0, 0.5),
-            inset 0 -2px 10px rgba(0, 0, 0, 0.05);
-        z-index: 3;
-        transition: opacity 0.5s ease 0.8s, transform 0.8s ease 0.6s;
-        overflow: hidden;
+    .gatefold-door-left {
+      left: 0;
+      border-right: 1px solid rgba(156, 163, 175, 0.45);
+      box-shadow: inset -12px 0 24px -16px rgba(46, 50, 56, 0.14);
     }
 
-    /* Dekorativ sølvlinje - Nu med animeret sølvfolie */
-    .envelope-back::before {
-        content: '';
-        position: absolute;
-        bottom: 15%; 
-        left: 8%;
-        right: 8%;
-        height: 2px;
-        background: linear-gradient(90deg, transparent 0%, #94a3b8 20%, #ffffff 50%, #94a3b8 80%, transparent 100%);
-        background-size: 200% auto;
-        animation: foilShimmer 3s linear infinite;
-        opacity: 0.8;
-        z-index: 2;
+    .gatefold-door-right {
+      right: 0;
+      border-left: 1px solid rgba(156, 163, 175, 0.45);
+      box-shadow: inset 12px 0 24px -16px rgba(46, 50, 56, 0.14);
     }
 
-    /* Animeret sølvfolie tekst */
-    .envelope-back p {
-        position: absolute;
-        bottom: 5%; 
-        left: 0;
-        width: 100%;
-        font-family: 'Playfair Display', serif;
-        font-style: italic;
-        letter-spacing: 2.5px;
-        font-size: clamp(0.9rem, 2vw, 1rem);
-        margin: 0;
-        text-align: center;
-        font-weight: 600;
-        z-index: 2;
-        cursor: pointer;
-        
-        background: linear-gradient(110deg, #94a3b8 10%, #e2e8f0 30%, #ffffff 50%, #e2e8f0 70%, #94a3b8 90%);
-        background-size: 200% auto;
-        color: transparent;
-        -webkit-background-clip: text;
-        background-clip: text;
-        animation: foilShimmer 3s linear infinite;
-        filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.15));
+    /* Fase 3: Dørene glider roligt og herskabeligt til hver sin side */
+    .gatefold-cover.stage-open .gatefold-door-left {
+      transform: translate3d(-104%, 0, 0);
     }
 
-    /* Envelope Flap */
-    .envelope-flap {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 65%; 
-        background: 
-            url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E"),
-            linear-gradient(135deg, #ffffff 0%, #f1f5f9 50%, #e2e8f0 100%);
-        border: 1px solid #cbd5e1;
-        border-bottom: none;
-        border-radius: 12px 12px 0 0;
-        clip-path: polygon(0 0, 100% 0, 50% 100%);
-        transform-origin: top center;
-        z-index: 5;
-        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        cursor: pointer;
-        touch-action: manipulation;
-        box-shadow: 
-            inset 0 1px 0 rgba(255,255,255,1), 
-            0 12px 15px -3px rgba(0,0,0,0.25), 
-            0 4px 6px -4px rgba(0,0,0,0.1);
+    .gatefold-cover.stage-open .gatefold-door-right {
+      transform: translate3d(104%, 0, 0);
     }
 
-    /* --- ORGANISK, NATURLIGT VOKSSEGL --- */
-    .wax-seal {
-        position: absolute;
-        top: calc(65% - 32px); 
-        left: 50%;
-        transform: translateX(-50%);
-        width: 64px;
-        height: 64px;
-        background: radial-gradient(circle at 30% 30%, var(--wax-red-light) 0%, var(--wax-red) 50%, var(--wax-red-dark) 100%);
-        border-radius: 47% 53% 52% 48% / 51% 49% 53% 47%;
-        z-index: 7;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 
-            0 10px 20px rgba(0, 0, 0, 0.5),
-            inset 3px 3px 6px rgba(255, 255, 255, 0.4),
-            inset -3px -3px 6px rgba(0, 0, 0, 0.4);
-        pointer-events: none;
+    /* Øverste og nederste trekantede kuvertklapper med diskrete sølvkanter */
+    .gatefold-flap-top,
+    .gatefold-flap-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      z-index: 24;
+      will-change: transform, opacity;
+      transition: transform 2.4s cubic-bezier(0.22, 0.85, 0.32, 1), opacity 1.3s ease 0.6s;
     }
 
-    .wax-seal::before {
-        content: '';
-        position: absolute;
-        width: 50px;
-        height: 50px;
-        border-radius: 50% 52% 48% 51% / 52% 48% 51% 49%;
-        box-shadow: 
-            inset 2px 2px 5px rgba(0, 0, 0, 0.4),
-            inset -2px -2px 4px rgba(255, 255, 255, 0.3);
+    .gatefold-flap-top {
+      top: 0;
+      height: 22vh;
+      max-height: 210px;
+      min-height: 120px;
+      filter: drop-shadow(0 8px 14px rgba(46, 50, 56, 0.1));
     }
 
-    .wax-seal-text {
-        font-family: 'Playfair Display', serif;
-        font-weight: 700;
-        font-size: 1.15rem;
-        letter-spacing: 1px;
-        color: #2b0b08; 
-        text-shadow: 0px 1px 1px rgba(255, 255, 255, 0.3);
-        z-index: 2; 
+    .gatefold-flap-bottom {
+      bottom: 0;
+      height: 18vh;
+      max-height: 170px;
+      min-height: 100px;
+      filter: drop-shadow(0 -6px 12px rgba(46, 50, 56, 0.08));
     }
 
-    /* Sølv bryllupseffekter */
-    .wedding-sparkles {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 4;
+    .gatefold-cover.stage-open .gatefold-flap-top {
+      transform: translate3d(0, -110%, 0);
+      opacity: 0;
     }
 
-    .sparkle-icon {
-        position: absolute;
-        font-size: 0.9rem;
-        opacity: 0.9;
-        background: linear-gradient(110deg, #94a3b8 10%, #e2e8f0 30%, #ffffff 50%, #e2e8f0 70%, #94a3b8 90%);
-        background-size: 200% auto;
-        color: transparent;
-        -webkit-background-clip: text;
-        background-clip: text;
-        animation: foilShimmer 3s linear infinite, floatingSparkle 4s ease-in-out infinite;
-        filter: drop-shadow(0px 1px 2px rgba(0,0,0,0.25)); 
+    .gatefold-cover.stage-open .gatefold-flap-bottom {
+      transform: translate3d(0, 110%, 0);
+      opacity: 0;
     }
 
-    /* Stjerner på selve kuverten (nederst) */
-    .body-star:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s, 0s; font-size: 0.7rem; }
-    .body-star:nth-child(2) { top: 30%; right: 18%; animation-delay: -1.5s, 1s; font-size: 1rem; }
-    .body-star:nth-child(3) { top: 50%; left: 20%; animation-delay: -0.7s, 0.5s; font-size: 0.8rem; }
-    .body-star:nth-child(4) { top: 40%; right: 22%; animation-delay: -2s, 1.5s; font-size: 0.7rem; }
-
-    /* Stjerner på flappen */
-    .flap-star:nth-child(1) { top: 15%; left: 35%; animation-delay: -0.2s, 0s; font-size: 0.8rem; }
-    .flap-star:nth-child(2) { top: 25%; right: 35%; animation-delay: -1.2s, 1.2s; font-size: 1.1rem; }
-    .flap-star:nth-child(3) { top: 12%; left: 50%; transform: translateX(-50%); animation-delay: -0.5s, 0.7s; font-size: 0.9rem; }
-
-    /* Stjerner på kuverten (7 i alt) */
-    .body-star-1 { top: 20%; left: 15%; animation-delay: 0s, 0s; font-size: 0.7rem; }
-    .body-star-2 { top: 30%; right: 18%; animation-delay: -1.5s, 1s; font-size: 1rem; }
-    .body-star-3 { top: 50%; left: 20%; animation-delay: -0.7s, 0.5s; font-size: 0.8rem; }
-    .body-star-4 { top: 40%; right: 22%; animation-delay: -2s, 1.5s; font-size: 0.7rem; }
-
-    .flap-star-1 { top: 15%; left: 35%; animation-delay: -0.2s, 0s; font-size: 0.8rem; }
-    .flap-star-2 { top: 25%; right: 35%; animation-delay: -1.2s, 1.2s; font-size: 1.1rem; }
-    .flap-star-3 { top: 12%; left: 50%; transform: translateX(-50%); animation-delay: -0.5s, 0.7s; font-size: 0.9rem; }
-
-    /* De 7 stjerner placeret på selve invitationskortet */
-    .card-star-1 { top: 25px; left: 10%; animation-delay: -0.3s, 0.1s; font-size: 0.75rem; }
-    .card-star-2 { top: 75px; right: 12%; animation-delay: -1.7s, 0.9s; font-size: 1rem; }
-    .card-star-3 { top: 180px; left: 8%; animation-delay: -0.8s, 0.4s; font-size: 0.7rem; }
-    .card-star-4 { top: 290px; right: 10%; animation-delay: -2.1s, 1.4s; font-size: 0.85rem; }
-    .card-star-5 { bottom: 130px; left: 12%; animation-delay: -1.1s, 0.7s; font-size: 0.9rem; }
-    .card-star-6 { bottom: 70px; right: 16%; animation-delay: -0.4s, 0.3s; font-size: 0.75rem; }
-    .card-star-7 { bottom: 25px; left: 48%; transform: translateX(-50%); animation-delay: -1.5s, 1.2s; font-size: 0.8rem; }
-
-    /* Glass Card - Invitationskortet */
-    .glass-card {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0.1);
-        background: linear-gradient(135deg, rgba(30, 58, 95, 0.95) 0%, rgba(16, 28, 46, 0.96) 100%);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 2px solid var(--silver-border);
-        border-radius: 28px;
-        padding: clamp(var(--padding-md), 5vw, var(--padding-lg));
-        width: 90vw;
-        max-width: 450px;
-        max-height: 85vh;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        box-shadow: 
-            0 25px 60px rgba(0, 0, 0, 0.7),
-            inset 0 0 0 1px rgba(255, 255, 255, 0.15),
-            0 0 35px rgba(203, 213, 225, 0.15);
-        text-align: center;
-        z-index: 10; 
-        
-        opacity: 0;
-        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        pointer-events: none;
+    /* Fase 1 (0–500 ms): Gyldent lysglimt på 0,5 sek. fra guldseglet */
+    .gold-shimmer-wave {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 150px;
+      height: 150px;
+      border-radius: 9999px;
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 28;
+      background: radial-gradient(
+        circle,
+        rgba(255, 250, 230, 1) 0%,
+        rgba(245, 215, 127, 0.9) 35%,
+        rgba(212, 175, 55, 0.45) 62%,
+        transparent 78%
+      );
     }
 
-    /* Animation - Åbning */
-    .envelope-wrapper.is-open .envelope-flap {
-        transform: rotateX(180deg);
-        opacity: 0;
-        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease 0.4s;
+    .gatefold-cover.stage-shimmer .gold-shimmer-wave {
+      animation: goldRadiate 0.5s ease-out forwards;
     }
 
-    .envelope-wrapper.is-open .wax-seal {
-        opacity: 0;
-        transform: translateX(-50%) scale(1.4) rotateZ(360deg);
-        transition: opacity 0.3s ease, transform 0.5s ease;
-    }
-
-    .envelope-wrapper.is-open .envelope-back {
-        opacity: 0;
-        transform: translateY(50px);
-        pointer-events: none;
-    }
-
-    .envelope-wrapper.is-open .glass-card {
+    @keyframes goldRadiate {
+      0% {
+        transform: translate(-50%, -50%) scale(0.35);
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-        pointer-events: auto;
-        transition-delay: 0.3s;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(4.8);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(8.2);
+        opacity: 0;
+      }
     }
 
-    /* Sølv partikler */
-    .particles {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        pointer-events: none;
-        z-index: 7;
+    /* Barok-filigran skifter roligt fra børstet sølv til varmt, lysende guld over 1,9 sek. */
+    .filigree-svg,
+    .top-ornament {
+      transition: filter 1.9s ease;
     }
 
-    .particle {
-        position: absolute;
-        width: 4px;
-        height: 4px;
-        background: radial-gradient(circle, #ffffff 30%, #cbd5e1 100%);
-        border-radius: 50%;
-        box-shadow: 0 0 6px #ffffff;
-        pointer-events: none;
+    .filigree-svg path,
+    .filigree-svg circle,
+    .top-ornament path,
+    .top-ornament circle {
+      transition: stroke 1.9s ease, fill 1.9s ease;
     }
 
-    /* Typografi */
-    h1 {
-        font-family: 'Playfair Display', serif;
-        font-size: clamp(1.8rem, 6vw, 2.8rem);
-        margin: 0 0 var(--padding-xs) 0;
-        color: #ffffff;
-        text-shadow: 0 2px 10px rgba(0,0,0,0.4);
-        line-height: 1.1;
-        word-break: break-word;
-        font-weight: 700;
+    .gatefold-cover.stage-shimmer .filigree-svg,
+    .gatefold-cover.stage-seal-out .filigree-svg,
+    .gatefold-cover.stage-open .filigree-svg,
+    .gatefold-cover.stage-shimmer .top-ornament,
+    .gatefold-cover.stage-seal-out .top-ornament,
+    .gatefold-cover.stage-open .top-ornament {
+      filter:
+        drop-shadow(0 0 9px rgba(245, 215, 127, 0.95))
+        drop-shadow(0 0 20px rgba(212, 175, 55, 0.72));
     }
 
-    h2 {
-        font-family: 'Playfair Display', serif;
-        font-size: clamp(0.9rem, 3.5vw, 1.1rem);
-        font-weight: 400;
-        font-style: italic;
-        color: var(--silver-light);
-        margin: 0 0 var(--padding-md) 0;
-        line-height: 1.4;
+    .gatefold-cover.stage-shimmer .filigree-svg path,
+    .gatefold-cover.stage-seal-out .filigree-svg path,
+    .gatefold-cover.stage-open .filigree-svg path,
+    .gatefold-cover.stage-shimmer .top-ornament path,
+    .gatefold-cover.stage-seal-out .top-ornament path,
+    .gatefold-cover.stage-open .top-ornament path {
+      stroke: #F5D77F;
     }
 
-    p {
-        font-size: clamp(0.85rem, 2.8vw, 0.95rem);
-        line-height: 1.7;
-        margin: 0 0 var(--padding-md) 0;
-        font-weight: 300;
-        color: #ffffff;
-        word-break: break-word;
+    .gatefold-cover.stage-shimmer .filigree-svg circle,
+    .gatefold-cover.stage-seal-out .filigree-svg circle,
+    .gatefold-cover.stage-open .filigree-svg circle,
+    .gatefold-cover.stage-shimmer .top-ornament circle,
+    .gatefold-cover.stage-seal-out .top-ornament circle,
+    .gatefold-cover.stage-open .top-ornament circle {
+      fill: #F5D77F;
     }
 
-    p strong {
-        color: #ffffff;
-        font-weight: 600;
+    /* =========================================================================
+       HÅNDSTØBT, LET OVALT 3D GULD-VOKSSEGL (LÅST 100% I CENTRUM)
+       ========================================================================= */
+    .wax-seal-wrapper {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 40;
     }
 
-    .section-title {
-        font-family: 'Playfair Display', serif;
-        font-size: clamp(1rem, 3vw, 1.2rem);
-        margin: var(--padding-md) 0 var(--padding-sm) 0;
-        color: #ffffff;
-        position: relative;
-        display: block;
-        text-transform: uppercase;
-        letter-spacing: 3px;
-        font-weight: 700;
+    .wax-seal-btn {
+      position: relative;
+      pointer-events: auto;
+      width: 116px;
+      height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      animation: sealPulse 2.8s ease-in-out infinite;
+      filter:
+        drop-shadow(0 14px 18px rgba(68, 49, 10, 0.36))
+        drop-shadow(0 3px 6px rgba(46, 50, 56, 0.22));
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
     }
 
-    .section-title::after {
-        content: '';
-        position: absolute;
-        width: 60%;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, var(--silver-light), transparent);
-        bottom: -10px;
-        left: 20%;
+    .wax-seal-btn:active {
+      transform: scale(0.94);
     }
 
-    .info-box {
-        background: rgba(16, 28, 46, 0.6);
-        border: 1px solid var(--silver-border);
-        border-radius: 16px;
-        padding: clamp(var(--padding-sm), 3vw, var(--padding-md));
-        margin-bottom: var(--padding-sm);
-        text-align: center;
-        box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+    /* Fase 1: Seglet pulserer blødt op mens mønstrene forvandles til guld */
+    .gatefold-cover.stage-shimmer .wax-seal-btn {
+      animation: none;
+      transform: scale(1.06);
     }
 
-    .info-box strong {
-        font-weight: 600;
-        color: var(--silver-mid);
-        display: block;
-        margin-bottom: var(--padding-xs);
-        letter-spacing: 1.5px;
-        font-size: clamp(0.65rem, 2vw, 0.75rem);
-        text-transform: uppercase;
+    /* Fase 2: Seglet løfter sig blødt og fader ud */
+    .gatefold-cover.stage-seal-out .wax-seal-btn,
+    .gatefold-cover.stage-open .wax-seal-btn {
+      animation: none;
+      transform: translateY(-28px) scale(1.16);
+      opacity: 0;
+      pointer-events: none;
     }
 
-    .info-box span {
-        font-size: clamp(0.95rem, 3vw, 1.1rem);
-        font-family: 'Playfair Display', serif;
-        color: #ffffff;
-        display: block;
-        line-height: 1.5;
-        word-break: break-word;
+    @keyframes sealPulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.035);
+      }
     }
 
-    /* Knapper med sølv/platin stil */
-    .action-buttons {
-        display: flex;
-        flex-direction: column;
-        gap: var(--padding-sm);
-        margin-top: var(--padding-md);
-        margin-bottom: var(--padding-md);
+    /* Knap nederst på konvolutten med ekstra luft til iPhone bund-navigation */
+    .open-cta-wrapper {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: max(5.25rem, calc(env(safe-area-inset-bottom) + 4.5rem));
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 42;
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
 
-    .btn {
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-        padding: clamp(16px, 3.5vw, 18px) clamp(16px, 2vw, 20px);
-        border-radius: 30px;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: clamp(0.75rem, 2.5vw, 0.85rem);
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        box-sizing: border-box;
-        transition: all 0.3s ease;
-        -webkit-tap-highlight-color: transparent;
-        cursor: pointer;
-        touch-action: manipulation;
-        min-height: 44px;
-        line-height: 1.2;
-        word-break: break-word;
+    .gatefold-cover.stage-shimmer .open-cta-wrapper,
+    .gatefold-cover.stage-seal-out .open-cta-wrapper,
+    .gatefold-cover.stage-open .open-cta-wrapper {
+      opacity: 0;
+      transform: translateY(14px);
     }
 
-    .btn-primary {
-        background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
-        color: #0f1f3f;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 255, 255, 0.2);
-        border: 1px solid #ffffff;
+    /* =========================================================================
+       DISKRET EQUALIZER TIL MUSIKAFSPILLER
+       ========================================================================= */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
     }
 
-    .btn-primary:active {
-        transform: scale(0.96);
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    .eq-bar {
+      width: 2.5px;
+      border-radius: 999px;
+      background-color: #B88928;
+      height: 4px;
+      transition: height 0.2s ease;
     }
 
-    .btn-secondary {
-        background: rgba(255, 255, 255, 0.06);
-        border: 1.5px solid var(--silver-border);
-        color: #ffffff;
+    .is-playing .eq-bar:nth-child(1) { animation: eqBounce 0.75s ease-in-out infinite 0.0s; }
+    .is-playing .eq-bar:nth-child(2) { animation: eqBounce 0.65s ease-in-out infinite 0.15s; }
+    .is-playing .eq-bar:nth-child(3) { animation: eqBounce 0.85s ease-in-out infinite 0.3s; }
+    .is-playing .eq-bar:nth-child(4) { animation: eqBounce 0.7s ease-in-out infinite 0.1s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
     }
 
-    .btn-secondary:active {
-        transform: scale(0.96);
-        background: rgba(255, 255, 255, 0.15);
+    /* =========================================================================
+       SVÆVENDE LYSGLIMT PÅ SELVE INVITATIONSKORTET
+       ========================================================================= */
+    .sparkle-dot {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      animation: floatSparkle var(--dur, 9s) ease-in-out infinite var(--delay, 0s);
     }
 
-    /* Footer */
-    .footer {
-        margin-top: var(--padding-md);
-        margin-bottom: var(--padding-sm);
-        font-family: 'Playfair Display', serif;
-        font-size: clamp(0.95rem, 3vw, 1.1rem);
-        color: var(--silver-light);
-        font-style: italic;
-        line-height: 1.6;
+    @keyframes floatSparkle {
+      0% {
+        transform: translateY(0) scale(0.6);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.65;
+      }
+      75% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateY(-70px) scale(1.1);
+        opacity: 0;
+      }
     }
-
-    .footer strong {
-        display: block;
-        margin-top: var(--padding-sm);
-        font-size: clamp(1.2rem, 4vw, 1.5rem);
-        color: #ffffff;
-        font-style: normal;
-        font-weight: 700;
-        text-shadow: 0 2px 8px rgba(0,0,0,0.3);
-    }
-
-    @keyframes foilShimmer {
-        0% { background-position: -200% center; }
-        100% { background-position: 200% center; }
-    }
-
-    @keyframes floatingSparkle {
-        0%, 100% { transform: translateY(0) scale(0.9); }
-        50% { transform: translateY(-5px) scale(1.1); }
-    }
-
-    @keyframes floatUp {
-        from {
-            opacity: 1;
-            transform: translateY(0) translateX(0);
-        }
-        to {
-            opacity: 0;
-            transform: translateY(-100px) translateX(var(--tx));
-        }
-    }
-
-    /* Tablet & Desktop */
-    @media (min-width: 768px) {
-        :root {
-            --padding-xs: 14px;
-            --padding-sm: 20px;
-            --padding-md: 28px;
-            --padding-lg: 40px;
-        }
-
-        .perspective-container { padding: var(--padding-lg); }
-        .glass-card { max-height: 90vh; }
-    }
-
-    @media (min-width: 1024px) {
-        .glass-card { max-height: none; overflow-y: visible; }
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
-        }
-    }
-
-    @media (max-width: 380px) {
-        .section-title { letter-spacing: 2px; }
-        .glass-card { border-radius: 20px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        * {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-        }
-    }
-
-    @supports (padding: max(0px)) {
-        .perspective-container {
-            padding-left: max(var(--padding-sm), env(safe-area-inset-left));
-            padding-right: max(var(--padding-sm), env(safe-area-inset-right));
-        }
-    }
-</style>
+  </style>
 </head>
-<body>
-    <div class="bg-image"></div>
-    <div class="overlay"></div>
+<body class="antialiased selection:bg-amber-100 selection:text-charcoal">
 
-    <!-- Lydafspiller (skjult) og musikkontrol-knap -->
-    <audio id="bg-music" src="the-horizon-line.mp3" preload="auto" loop></audio>
-    <button id="musicToggleBtn" class="music-toggle" onclick="toggleMusic()">
-        <span id="musicIcon">🔊</span> <span id="musicText">Musik: Til</span>
+  <!-- Baggrundsmusik (læg din lydfil i samme mappe på GitHub som musik.mp3) -->
+  <audio id="bgMusic" src="musik.mp3" loop preload="auto" playsinline></audio>
+
+  <!-- =========================================================================
+       FAST TOP-BAR (MUSIK, SE KUVERT IGEN, REDIGER KORT)
+       ========================================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-[70] pointer-events-none px-3 pt-3 sm:px-5 sm:pt-4">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+      <!-- Venstre side: Diskret musikafspiller -->
+      <button
+        id="musicToggleBtn"
+        type="button"
+        aria-label="Tænd eller sluk baggrundsmusik"
+        class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-ivory/90 backdrop-blur-md border border-silverLight/80 shadow-sm text-charcoal text-xs font-medium hover:bg-white transition"
+      >
+        <span id="musicPlayIcon" class="text-goldDeep text-[11px] leading-none">▶</span>
+        <span id="musicEq" class="eq-bars" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+        <span id="musicLabel">Musik</span>
+      </button>
+
+      <!-- Højre side: Se kuvert igen + Rediger kort -->
+      <div class="flex items-center gap-2">
+        <button
+          id="reopenEnvelopeBtn"
+          type="button"
+          class="hidden pointer-events-auto items-center gap-1.5 px-3 py-2 rounded-full bg-ivory/90 backdrop-blur-md border border-silverLight/80 shadow-sm text-charcoal text-xs font-medium hover:bg-white transition"
+        >
+          <span>✉</span>
+          <span class="hidden sm:inline">Se kuvert igen</span>
+          <span class="sm:hidden">Kuvert</span>
+        </button>
+
+        <button
+          id="openEditorBtn"
+          type="button"
+          class="pointer-events-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-charcoal/90 backdrop-blur-md border border-charcoal text-ivory text-xs font-medium shadow-sm hover:bg-charcoal transition"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+          </svg>
+          <span>Rediger kort</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       BAROK-GATEFOLD KONVOLUT OVERLAY (SØLVBRYLLUP + OVALT GULDSEGL)
+       ========================================================================= -->
+  <section id="gatefoldCover" class="gatefold-cover" aria-label="Digital sølvbryllupskonvolut">
+    <!-- Fase 1: 0,5 sek. gyldent lysglimt fra midten -->
+    <div class="gold-shimmer-wave" aria-hidden="true"></div>
+
+    <!-- Venstre tætsluttende dør -->
+    <button
+      id="doorLeftBtn"
+      type="button"
+      aria-label="Åbn konvolutten"
+      class="gatefold-door gatefold-door-left"
+    >
+      <!-- Symmetrisk venstre barok-filigran i børstet sølv -->
+      <svg class="filigree-svg pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 200 600" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+        <g stroke="#9DA6B2" stroke-width="1.45" stroke-linecap="round">
+          <!-- Øvre krøller -->
+          <path d="M196 185 C155 180, 128 152, 138 122 C148 94, 182 102, 176 130 C172 146, 152 148, 146 136" />
+          <path d="M194 218 C142 214, 96 192, 92 156 C88 122, 124 106, 142 128" opacity="0.85" />
+          <circle cx="118" cy="112" r="2.2" fill="#9DA6B2" stroke="none" />
+          <circle cx="152" cy="198" r="2" fill="#9DA6B2" stroke="none" />
+
+          <!-- Midterste barok-medaljon omkring seglet -->
+          <path d="M198 300 C162 296, 136 266, 146 238 C154 214, 182 224, 174 248" />
+          <path d="M198 300 C162 304, 136 334, 146 362 C154 386, 182 376, 174 352" />
+          <path d="M172 268 C134 252, 102 268, 102 300 C102 332, 134 348, 172 332" opacity="0.9" />
+          <circle cx="126" cy="300" r="2.5" fill="#9DA6B2" stroke="none" />
+
+          <!-- Nedre krøller -->
+          <path d="M196 415 C155 420, 128 448, 138 478 C148 506, 182 498, 176 470 C172 454, 152 452, 146 464" />
+          <path d="M194 382 C142 386, 96 408, 92 444 C88 478, 124 494, 142 472" opacity="0.85" />
+          <circle cx="118" cy="488" r="2.2" fill="#9DA6B2" stroke="none" />
+          <circle cx="152" cy="402" r="2" fill="#9DA6B2" stroke="none" />
+
+          <!-- Diskret lodret sølvkant ved midterlinjen -->
+          <path d="M192 70 L192 530" stroke-width="0.9" opacity="0.55" />
+        </g>
+      </svg>
     </button>
-    
-    <div class="perspective-container">
-        <div class="envelope-wrapper" id="invitationEnvelope" role="button" tabindex="0" onclick="openEnvelope()" onkeypress="handleKeyPress(event)">
-            
-            <!-- Kuvertens flap med 3 stjerner -->
-            <div class="envelope-flap" aria-label="Tryk for at åbne kuvert">
-                <div class="wedding-sparkles">
-                    <span class="sparkle-icon flap-star-1">✦</span>
-                    <span class="sparkle-icon flap-star-2">✦</span>
-                    <span class="sparkle-icon flap-star-3">✦</span>
-                </div>
-            </div>
 
-            <!-- Rød voksforsegling placeret helt forest på spidsen med sort tekst -->
-            <div class="wax-seal">
-                <span class="wax-seal-text">A&amp;K</span>
-            </div>
-            
-            <!-- Kuvertens bagside med 4 stjerner -->
-            <div class="envelope-back">
-                <div class="wedding-sparkles">
-                    <span class="sparkle-icon body-star-1">✦</span>
-                    <span class="sparkle-icon body-star-2">✦</span>
-                    <span class="sparkle-icon body-star-3">✦</span>
-                    <span class="sparkle-icon body-star-4">✦</span>
-                </div>
-                <p>Tryk for at åbne</p>
-            </div>
+    <!-- Højre tætsluttende dør (spejlvendt barok-filigran) -->
+    <button
+      id="doorRightBtn"
+      type="button"
+      aria-label="Åbn konvolutten"
+      class="gatefold-door gatefold-door-right"
+    >
+      <svg class="filigree-svg pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 200 600" preserveAspectRatio="xMinYMid slice" fill="none" aria-hidden="true">
+        <g stroke="#9DA6B2" stroke-width="1.45" stroke-linecap="round">
+          <!-- Øvre krøller -->
+          <path d="M4 185 C45 180, 72 152, 62 122 C52 94, 18 102, 24 130 C28 146, 48 148, 54 136" />
+          <path d="M6 218 C58 214, 104 192, 108 156 C112 122, 76 106, 58 128" opacity="0.85" />
+          <circle cx="82" cy="112" r="2.2" fill="#9DA6B2" stroke="none" />
+          <circle cx="48" cy="198" r="2" fill="#9DA6B2" stroke="none" />
 
-            <div class="particles" id="particles"></div>
+          <!-- Midterste barok-medaljon omkring seglet -->
+          <path d="M2 300 C38 296, 64 266, 54 238 C46 214, 18 224, 26 248" />
+          <path d="M2 300 C38 304, 64 334, 54 362 C46 386, 18 376, 26 352" />
+          <path d="M28 268 C66 252, 98 268, 98 300 C98 332, 66 348, 28 332" opacity="0.9" />
+          <circle cx="74" cy="300" r="2.5" fill="#9DA6B2" stroke="none" />
 
-            <div class="glass-card" role="region" aria-label="Indbydelse til 25 års sølvbryllup">
-                
-                <!-- De 7 stjerner placeret på selve invitationskortet -->
-                <div class="wedding-sparkles" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 1;">
-                    <span class="sparkle-icon card-star-1">✦</span>
-                    <span class="sparkle-icon card-star-2">✦</span>
-                    <span class="sparkle-icon card-star-3">✦</span>
-                    <span class="sparkle-icon card-star-4">✦</span>
-                    <span class="sparkle-icon card-star-5">✦</span>
-                    <span class="sparkle-icon card-star-6">✦</span>
-                    <span class="sparkle-icon card-star-7">✦</span>
-                </div>
+          <!-- Nedre krøller -->
+          <path d="M4 415 C45 420, 72 448, 62 478 C52 506, 18 498, 24 470 C28 454, 48 452, 54 464" />
+          <path d="M6 382 C58 386, 104 408, 108 444 C112 478, 76 494, 58 472" opacity="0.85" />
+          <circle cx="82" cy="488" r="2.2" fill="#9DA6B2" stroke="none" />
+          <circle cx="48" cy="402" r="2" fill="#9DA6B2" stroke="none" />
 
-                <div style="position: relative; z-index: 2;">
-                    <h1>Sølvbryllup</h1>
-                    <h2>Anh &amp; Khuong inviterer til fejring af 25 års ægteskab</h2>
-                    
-                    <p><strong>Kære familie og venner.</strong><br><br>
-                    Vi glæder os meget til at se jer. Uanset om I er med os fysisk eller følger med hjemmefra, betyder det alt for os, at I er der på dagen.</p>
-                    
-                    <div class="section-title">Tid &amp; Sted</div>
-                    
-                    <div class="info-box">
-                        <strong>Dato og Tid</strong>
-                        <span>Offentliggøres senere<br>(Uge 29) &bull; Kl. --:--</span>
-                    </div>
-                    
-                    <div class="info-box">
-                        <strong>Fysisk Lokation</strong>
-                        <span>Can Tho<br>Vietnam</span>
-                    </div>
-                    
-                    <div class="section-title">Deltagelse (RSVP)</div>
-                    <p style="font-size: clamp(0.8rem, 2.5vw, 0.85rem); margin-bottom: 8px; color: #ffffff;">Svar udbedes senest den <strong>1. marts 2027</strong>.</p>
-                    <p style="font-size: clamp(0.8rem, 2.5vw, 0.85rem); margin-bottom: 0; color: #ffffff;">Giv os besked om I deltager fysisk eller online.</p>
-                    
-                    <div class="action-buttons">
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSc_5PRr6gCqKy3kROfcRZ-I-2lcgnPLvZOLAZ06RsYsSJ2C7g/viewform" target="_blank" rel="noopener" class="btn btn-primary">Udfyld Tilmelding</a>
-                        <a href="https://photos.app.goo.gl/WTLYUEcQoZqZJGWF6" target="_blank" rel="noopener" class="btn btn-secondary">Del / Se Billeder Her</a>
-                    </div>
-                    
-                    <div class="footer">
-                        Vi glæder os meget til at se jer!<br>
-                        <strong>Anh &amp; Khuong</strong>
-                    </div>
-                </div>
-            </div>
-        </div>
+          <!-- Diskret lodret sølvkant ved midterlinjen -->
+          <path d="M8 70 L8 530" stroke-width="0.9" opacity="0.55" />
+        </g>
+      </svg>
+    </button>
+
+    <!-- Øverste trekantede kuvertklap med lille barok-ornament -->
+    <div class="gatefold-flap-top" aria-hidden="true">
+      <svg class="w-full h-full" viewBox="0 0 400 180" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="topFlapGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FCFBF8" />
+            <stop offset="100%" stop-color="#EDE9DF" />
+          </linearGradient>
+        </defs>
+        <polygon points="0,0 400,0 200,162" fill="url(#topFlapGrad)" />
+        <polyline points="8,4 200,152 392,4" fill="none" stroke="#B5BCC6" stroke-width="1.2" />
+      </svg>
+      <!-- Lille fleur-de-lis sølv-ornament i spidsen af øverste klap -->
+      <svg class="top-ornament absolute left-1/2 -translate-x-1/2 bottom-7 w-9 h-9" viewBox="0 0 48 48" fill="none">
+        <path d="M24 8 C20 15, 20 24, 24 34 C28 24, 28 15, 24 8 Z" stroke="#96A0AD" stroke-width="1.5" />
+        <path d="M24 27 C17 20, 10 22, 11 28 C12 33, 19 32, 24 27 Z" stroke="#96A0AD" stroke-width="1.4" />
+        <path d="M24 27 C31 20, 38 22, 37 28 C36 33, 29 32, 24 27 Z" stroke="#96A0AD" stroke-width="1.4" />
+        <circle cx="24" cy="39" r="1.8" fill="#96A0AD" />
+      </svg>
     </div>
 
-    <script>
-        function createParticles() {
-            const particlesContainer = document.getElementById('particles');
-            particlesContainer.innerHTML = '';
-            
-            const particleCount = 15;
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                
-                const startX = Math.random() * 100;
-                const duration = 0.8 + Math.random() * 0.4;
-                const tx = (Math.random() - 0.5) * 200;
-                
-                particle.style.left = startX + '%';
-                particle.style.top = '50%';
-                particle.style.setProperty('--tx', tx + 'px');
-                particle.style.animation = `floatUp ${duration}s ease-out forwards`;
-                
-                particlesContainer.appendChild(particle);
-            }
+    <!-- Nederste trekantede kuvertklap -->
+    <div class="gatefold-flap-bottom" aria-hidden="true">
+      <svg class="w-full h-full" viewBox="0 0 400 150" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="bottomFlapGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ECE8DE" />
+            <stop offset="100%" stop-color="#F7F4EE" />
+          </linearGradient>
+        </defs>
+        <polygon points="0,150 400,150 200,18" fill="url(#bottomFlapGrad)" />
+        <polyline points="12,146 200,28 388,146" fill="none" stroke="#B5BCC6" stroke-width="1.2" />
+      </svg>
+    </div>
+
+    <!-- CENTRERET HÅNDSTØBT, LET OVALT 3D GULD-VOKSSEGL -->
+    <div class="wax-seal-wrapper">
+      <button
+        id="waxSealBtn"
+        type="button"
+        aria-label="Tryk på guldseglet for at åbne invitationen"
+        class="wax-seal-btn"
+      >
+        <svg class="w-full h-full overflow-visible" viewBox="0 0 130 144" aria-hidden="true">
+          <defs>
+            <!-- Antik/børstet guld-gradient til ydre støbt voks -->
+            <radialGradient id="goldWaxOuter" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FAF0C8" />
+              <stop offset="28%" stop-color="#E6C36B" />
+              <stop offset="68%" stop-color="#B98A28" />
+              <stop offset="100%" stop-color="#7A570E" />
+            </radialGradient>
+
+            <!-- Dyb præget inderramme -->
+            <radialGradient id="goldWaxInner" cx="42%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#F6E2A1" />
+              <stop offset="45%" stop-color="#D2A744" />
+              <stop offset="100%" stop-color="#8C6514" />
+            </radialGradient>
+
+            <!-- Blød glans på kanten -->
+            <linearGradient id="goldRimHighlight" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFF9E0" stop-opacity="0.9" />
+              <stop offset="50%" stop-color="#D8AF4B" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#5E4108" stop-opacity="0.8" />
+            </linearGradient>
+          </defs>
+
+          <!-- Uregelmæssigt håndstøbt, let oval yderkant -->
+          <path
+            d="M65,6
+               C86,5 106,15 116,34
+               C126,52 127,76 121,98
+               C116,118 100,134 79,138
+               C61,142 39,137 24,124
+               C10,111 4,90 6,67
+               C8,43 17,22 36,12
+               C45,7 55,6 65,6 Z"
+            fill="url(#goldWaxOuter)"
+            stroke="url(#goldRimHighlight)"
+            stroke-width="1.8"
+          />
+
+          <!-- Ujævn voks-ring / støbekant -->
+          <path
+            d="M65,15
+               C83,14 99,24 107,40
+               C115,56 115,78 109,96
+               C103,113 89,125 71,128
+               C54,131 36,124 25,110
+               C15,96 13,75 16,56
+               C19,36 31,21 48,16
+               C54,15 59,15 65,15 Z"
+            fill="none"
+            stroke="#FFF4CC"
+            stroke-opacity="0.45"
+            stroke-width="2"
+          />
+
+          <!-- Indre præget oval flade -->
+          <ellipse
+            cx="65"
+            cy="72"
+            rx="42"
+            ry="49"
+            fill="url(#goldWaxInner)"
+            stroke="#78550D"
+            stroke-opacity="0.65"
+            stroke-width="2.2"
+          />
+          <ellipse
+            cx="65"
+            cy="72"
+            rx="38"
+            ry="45"
+            fill="none"
+            stroke="#FFF5CF"
+            stroke-opacity="0.55"
+            stroke-width="1"
+          />
+
+          <!-- Diskret top- og bundstjerne i seglet -->
+          <circle cx="65" cy="34" r="2" fill="#FFF4C8" opacity="0.8" />
+          <circle cx="65" cy="110" r="2" fill="#FFF4C8" opacity="0.8" />
+        </svg>
+
+        <!-- Monogram præget oven på seglet -->
+        <span
+          id="sealMonogram"
+          class="pointer-events-none absolute inset-0 flex items-center justify-center font-serif italic font-semibold text-[25px] tracking-wide text-[#FFF8DF]"
+          style="text-shadow: 0 1px 2px rgba(74, 51, 6, 0.85), 0 -1px 0 rgba(255, 248, 220, 0.55);"
+        >
+          A &amp; K
+        </span>
+      </button>
+    </div>
+
+    <!-- Tydelig, let-trykkelig knap nederst (med god luft på iPhone) -->
+    <div class="open-cta-wrapper">
+      <button
+        id="openPromptBtn"
+        type="button"
+        class="pointer-events-auto inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ivory/95 backdrop-blur-md border border-silverLight shadow-md text-charcoal text-sm font-medium tracking-wide hover:bg-white active:scale-95 transition"
+      >
+        <span>Tryk på seglet for at åbne</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SVÆVENDE LYSGLIMT-CONTAINER
+       ========================================================================= -->
+  <div id="sparkleLayer" class="pointer-events-none fixed inset-0 overflow-hidden z-[4]" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       SELVE INVITATIONSKORTET (SØLVBRYLLUP)
+       ========================================================================= -->
+  <main class="relative z-10 min-h-dvh px-3.5 pt-20 pb-16 sm:px-6 sm:pt-24 sm:pb-24 flex justify-center">
+    <article class="paper-texture relative w-full max-w-2xl rounded-[28px] border border-silverLight/90 shadow-[0_24px_65px_-20px_rgba(46,50,56,0.18)] overflow-hidden">
+      <!-- Dobbelt indre sølvramme -->
+      <div class="pointer-events-none absolute inset-3 sm:inset-4 rounded-[20px] border border-silverMid/35"></div>
+      <div class="pointer-events-none absolute inset-[17px] sm:inset-[21px] rounded-[17px] border border-goldDeep/20"></div>
+
+      <div class="relative z-10 px-6 py-12 sm:px-12 sm:py-16 text-center space-y-10">
+        <!-- Top-ornament i børstet sølv og guld -->
+        <div class="flex flex-col items-center gap-3">
+          <svg class="w-28 h-8 text-silverDark" viewBox="0 0 140 36" fill="none" aria-hidden="true">
+            <path d="M10 18 H50 M90 18 H130" stroke="#A6AEBA" stroke-width="1" />
+            <path d="M70 6 C64 13, 64 23, 70 30 C76 23, 76 13, 70 6 Z" stroke="#B88928" stroke-width="1.2" fill="#F5D77F" fill-opacity="0.25" />
+            <circle cx="56" cy="18" r="2" fill="#9CA3AF" />
+            <circle cx="84" cy="18" r="2" fill="#9CA3AF" />
+          </svg>
+          <p id="cardSubtitle" class="text-xs sm:text-sm uppercase tracking-[0.28em] text-silverDark font-medium">
+            Invitation til Sølvbryllup
+          </p>
+        </div>
+
+        <!-- Parrets navne og 25-års jubilæum -->
+        <div class="space-y-3">
+          <h1 id="cardNames" class="font-script text-5xl sm:text-7xl text-charcoal leading-tight">
+            Anh &amp; Khuong
+          </h1>
+          <p id="cardTagline" class="font-serif italic text-xl sm:text-2xl text-goldDeep">
+            25 år i kærlighed — sammen længe
+          </p>
+          <p id="cardWelcome" class="max-w-lg mx-auto text-sm sm:text-base text-silverDark leading-relaxed pt-2">
+            Det er os en stor glæde at invitere familie og nære venner til at fejre vores sølvbryllup med god mad, varme minder og festlig stemning.
+          </p>
+        </div>
+
+        <!-- Lydløs stemningsvideo (uploades som video.mp4 i samme mappe på GitHub) -->
+        <div id="videoSection" class="max-w-md mx-auto">
+          <div class="relative rounded-2xl overflow-hidden border border-silverLight/90 bg-pearl/70 shadow-sm p-1.5">
+            <div class="relative rounded-xl overflow-hidden bg-champagne/60 aspect-video flex items-center justify-center">
+              <video
+                id="ambientVideo"
+                src="video.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                webkit-playsinline
+                preload="auto"
+                class="w-full h-full object-cover opacity-0 transition-opacity duration-700"
+              ></video>
+
+              <!-- Diskret besked i forhåndsvisning inden video.mp4 uploades til GitHub -->
+              <div id="videoPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center px-4 text-center text-silverDark/85">
+                <svg class="w-8 h-8 text-goldDeep/70 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+                <p class="font-serif italic text-base text-charcoal">Stemningsvideo uden lyd</p>
+                <p class="text-[11px] text-silverDark mt-0.5">Uploades som <strong>video.mp4</strong> på GitHub (eller test under Rediger kort)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live nedtælling -->
+        <div class="bg-white/70 backdrop-blur-sm border border-silverLight/80 rounded-2xl p-4 sm:p-5 max-w-md mx-auto shadow-sm">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-silverDark mb-3">Nedtælling til den store dag</p>
+          <div class="grid grid-cols-4 gap-2 sm:gap-3">
+            <div class="rounded-xl bg-ivory border border-silverLight/60 py-2.5">
+              <div id="cdDays" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">--</div>
+              <div class="text-[10px] uppercase tracking-widest text-silverDark">Dage</div>
+            </div>
+            <div class="rounded-xl bg-ivory border border-silverLight/60 py-2.5">
+              <div id="cdHours" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">--</div>
+              <div class="text-[10px] uppercase tracking-widest text-silverDark">Timer</div>
+            </div>
+            <div class="rounded-xl bg-ivory border border-silverLight/60 py-2.5">
+              <div id="cdMins" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">--</div>
+              <div class="text-[10px] uppercase tracking-widest text-silverDark">Min</div>
+            </div>
+            <div class="rounded-xl bg-ivory border border-silverLight/60 py-2.5">
+              <div id="cdSecs" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">--</div>
+              <div class="text-[10px] uppercase tracking-widest text-silverDark">Sek</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dato, tidspunkt og lokation -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+          <div class="rounded-2xl bg-white/75 border border-silverLight/80 p-5 space-y-1.5">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-goldDeep font-semibold">Hvornår</p>
+            <p id="cardDate" class="font-serif text-2xl font-semibold text-charcoal">Tirsdag d. 20. juli 2027</p>
+            <p id="cardTime" class="text-sm text-silverDark">Kl. 15:00</p>
+          </div>
+
+          <div class="rounded-2xl bg-white/75 border border-silverLight/80 p-5 space-y-1.5">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-goldDeep font-semibold">Hvor</p>
+            <p id="cardLocation" class="font-serif text-2xl font-semibold text-charcoal">Can Tho, Vietnam</p>
+            <p id="cardAddress" class="text-sm text-silverDark">Nærmere adresse følger</p>
+          </div>
+        </div>
+
+        <!-- Tilføj til kalender (.ics) -->
+        <div>
+          <button
+            id="downloadIcsBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-charcoal text-ivory text-sm font-medium shadow-sm hover:bg-charcoal/90 active:scale-95 transition"
+          >
+            <svg class="w-4 h-4 text-goldSoft" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+            </svg>
+            <span>Gem i kalender (.ics)</span>
+          </button>
+        </div>
+
+        <!-- Skillelinje -->
+        <div class="flex items-center justify-center gap-3 py-1" aria-hidden="true">
+          <span class="h-px w-16 bg-silverLight"></span>
+          <span class="w-2 h-2 rounded-full bg-goldDeep/60"></span>
+          <span class="h-px w-16 bg-silverLight"></span>
+        </div>
+
+        <!-- RSVP / S.U. Formular (Google Forms) -->
+        <section class="space-y-5 max-w-md mx-auto">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-silverDark">Tilmelding</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1">S.U. — Svar Udbedes</h2>
+            <p id="cardRsvpDeadline" class="text-sm text-silverDark mt-1">Senest tirsdag d. 1. juni 2027</p>
+          </div>
+
+          <div class="space-y-3 bg-white/80 border border-silverLight/80 rounded-2xl p-5 sm:p-6 shadow-sm text-center">
+            <p class="text-sm text-silverDark leading-relaxed">
+              Klik på knappen herunder for at give os besked om I deltager, antal personer samt eventuelle allergier.
+            </p>
+
+            <!-- Primær knap til Google Forms (åbner i ny fane — bedst på iPhone) -->
+            <a
+              id="rsvpExternalLink"
+              href="https://docs.google.com/forms/d/19CqujrqS04SfRovjTPWb2GyVsM7gwK-OJlFSzDiYbsk/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#B88928] to-[#D4AF37] text-white font-medium text-sm shadow-sm hover:opacity-95 active:scale-[0.99] transition"
+            >
+              <span>Udfyld tilmelding (Google Forms)</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </a>
+
+            <!-- Sekundær knap: Indlejret visning direkte på siden -->
+            <button
+              id="toggleEmbedFormBtn"
+              type="button"
+              class="w-full py-2.5 px-4 rounded-xl bg-ivory border border-silverLight text-charcoal text-xs font-medium hover:bg-pearl transition"
+            >
+              Eller vis formularen direkte her på kortet
+            </button>
+
+            <!-- Indlejret Google Form iframe (skjult som standard for pænere mobil-scroll) -->
+            <div id="rsvpEmbedContainer" class="hidden pt-2">
+              <div class="rounded-xl overflow-hidden border border-silverLight bg-white">
+                <iframe
+                  id="rsvpIframe"
+                  src="https://docs.google.com/forms/d/19CqujrqS04SfRovjTPWb2GyVsM7gwK-OJlFSzDiYbsk/viewform?embedded=true"
+                  title="Tilmeldingsformular til sølvbryllup"
+                  class="w-full h-[540px] border-0"
+                  loading="lazy"
+                >
+                  Indlæser formular...
+                </iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skillelinje -->
+        <div class="flex items-center justify-center gap-3 py-1" aria-hidden="true">
+          <span class="h-px w-16 bg-silverLight"></span>
+          <span class="w-2 h-2 rounded-full bg-goldDeep/60"></span>
+          <span class="h-px w-16 bg-silverLight"></span>
+        </div>
+
+        <!-- Fælles fotoalbum (Google Fotos) -->
+        <section class="space-y-5 max-w-md mx-auto">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-silverDark">Minder fra dagen</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1">Del jeres billeder</h2>
+            <p class="text-sm text-goldDeep font-serif italic text-lg mt-0.5">Kỷ niệm 25 năm</p>
+          </div>
+
+          <div class="space-y-4 bg-white/80 border border-silverLight/80 rounded-2xl p-5 sm:p-6 shadow-sm text-center">
+            <p class="text-sm text-silverDark leading-relaxed">
+              Tag endelig masser af billeder og videoer i løbet af dagen — og upload dem gerne i vores fælles Google Fotos-album, så vi kan samle alle minderne ét sted.
+            </p>
+
+            <a
+              id="photoAlbumLink"
+              href="https://photos.app.goo.gl/1wuMiYTcYGCLy6Hu5"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-charcoal text-ivory font-medium text-sm shadow-sm hover:bg-charcoal/90 active:scale-[0.99] transition"
+            >
+              <svg class="w-4 h-4 text-goldSoft" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+              </svg>
+              <span>Upload billeder (Google Fotos)</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Bundtekst -->
+        <footer class="pt-4 text-xs text-silverDark/80 font-serif italic text-base">
+          Vi glæder os uendeligt meget til at fejre dagen med jer
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <!-- =========================================================================
+       LIVE REDIGERINGSSKUFFE (SLIDE-OVER PANEL)
+       ========================================================================= -->
+  <div id="editorBackdrop" class="hidden fixed inset-0 z-[80] bg-charcoal/45 backdrop-blur-xs"></div>
+
+  <aside
+    id="editorDrawer"
+    aria-label="Rediger invitationskort"
+    class="fixed top-0 right-0 bottom-0 z-[90] w-full max-w-sm bg-ivory border-l border-silverLight shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <div class="flex items-center justify-between px-5 py-4 border-b border-silverLight bg-white/80">
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-charcoal">Rediger kort</h2>
+        <p class="text-xs text-silverDark">Ændringer vises med det samme</p>
+      </div>
+      <button
+        id="closeEditorBtn"
+        type="button"
+        aria-label="Luk redigeringspanel"
+        class="w-9 h-9 rounded-full bg-pearl text-charcoal flex items-center justify-center hover:bg-champagne transition"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-4 text-sm">
+      <div>
+        <label for="editMonogram" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Monogram på guldsegl</label>
+        <input id="editMonogram" type="text" value="A & K" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
+      </div>
+
+      <div>
+        <label for="editNames" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Parrets navne</label>
+        <input id="editNames" type="text" value="Anh & Khuong" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
+      </div>
+
+      <div>
+        <label for="editTagline" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Underoverskrift / tema</label>
+        <input id="editTagline" type="text" value="25 år i kærlighed — sammen længe" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
+      </div>
+
+      <div>
+        <label for="editDate" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Dato (tekst)</label>
+        <input id="editDate" type="text" value="Tirsdag d. 20. juli 2027" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
+      </div>
+
+      <div>
+        <label for="editIsoDate" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Dato til nedtælling</label>
+        <input id="editIsoDate" type="datetime-local" value="2027-07-20T15:00" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
+      </div>
+
+      <div>
+        <label for="editTime" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Tidspunkt</label>
+        <input id="editTime" type="text" value="Kl. 15:00" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
+      </div>
+
+      <div>
+        <label for="editLocation" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Sted</label>
+        <input id="editLocation" type="text" value="Can Tho, Vietnam" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
+      </div>
+
+      <div>
+        <label for="editAddress" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Adresse</label>
+        <input id="editAddress" type="text" value="Nærmere adresse følger" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
+      </div>
+
+      <div>
+        <label for="editRsvpDeadline" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">S.U.-frist</label>
+        <input id="editRsvpDeadline" type="text" value="Senest tirsdag d. 1. juni 2027" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
+      </div>
+
+      <div>
+        <label for="editRsvpUrl" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Google Forms link (til gæster)</label>
+        <input id="editRsvpUrl" type="url" value="https://docs.google.com/forms/d/19CqujrqS04SfRovjTPWb2GyVsM7gwK-OJlFSzDiYbsk/viewform" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2 text-xs" />
+      </div>
+
+      <div>
+        <label for="editPhotoUrl" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Google Fotos album-link</label>
+        <input id="editPhotoUrl" type="url" value="https://photos.app.goo.gl/1wuMiYTcYGCLy6Hu5" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2 text-xs" />
+      </div>
+
+      <div class="pt-2 border-t border-silverLight space-y-3">
+        <div>
+          <label for="editAudioFile" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Test lokal lydfil (.mp3 / .m4a)</label>
+          <input id="editAudioFile" type="file" accept="audio/*" class="w-full text-xs text-silverDark file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-charcoal file:text-ivory file:text-xs" />
+          <p class="text-[11px] text-silverDark mt-1">På GitHub indlæses <strong>musik.mp3</strong> i samme mappe automatisk.</p>
+        </div>
+
+        <div>
+          <label for="editVideoFile" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Test lokal videofil (.mp4 uden lyd)</label>
+          <input id="editVideoFile" type="file" accept="video/mp4,video/*" class="w-full text-xs text-silverDark file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-charcoal file:text-ivory file:text-xs" />
+          <p class="text-[11px] text-silverDark mt-1">På GitHub indlæses <strong>video.mp4</strong> i samme mappe automatisk.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-silverLight bg-white/80">
+      <button id="doneEditorBtn" type="button" class="w-full py-2.5 rounded-xl bg-charcoal text-ivory text-sm font-medium hover:bg-charcoal/90 transition">
+        Færdig
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       JAVASCRIPT: KUVERT-ANIMATION, MUSIK, VIDEO, NEDTÆLLING, .ICS & EDITOR
+       ========================================================================= -->
+  <script>
+    // Global tilstand for konvolut, animationstimere og musik
+    let envelopeIsOpen = false;
+    let lastTapTimestamp = 0;
+    let animationTimers = [];
+    let isMusicPlaying = false;
+    let userPausedMusic = false;
+    let fadeIntervalId = null;
+    let targetEventDate = new Date('2027-07-20T15:00:00');
+
+    /**
+     * Rydder alle igangværende animationstimere, så replay altid starter rent
+     */
+    function clearAnimationTimers() {
+      animationTimers.forEach((id) => clearTimeout(id));
+      animationTimers = [];
+    }
+
+    /**
+     * Opdaterer musikknappens visuelle status (play/pause + equalizer)
+     */
+    function updateMusicUI(playing) {
+      isMusicPlaying = playing;
+      const playIcon = document.getElementById('musicPlayIcon');
+      const eq = document.getElementById('musicEq');
+      const label = document.getElementById('musicLabel');
+
+      if (playIcon) playIcon.textContent = playing ? '❚❚' : '▶';
+      if (eq) eq.classList.toggle('is-playing', playing);
+      if (label) label.textContent = playing ? 'Spiller' : 'Musik';
+    }
+
+    /**
+     * Starter baggrundsmusikken med blød fade-in (fejler lydløst hvis musik.mp3 mangler)
+     */
+    function startMusicWithFade(forceStart = false) {
+      if (userPausedMusic && !forceStart) return;
+      const audio = document.getElementById('bgMusic');
+      if (!audio) return;
+
+      try {
+        if (!audio.paused) {
+          updateMusicUI(true);
+          return;
         }
 
-        function openEnvelope() {
-            const envelope = document.getElementById('invitationEnvelope');
-            if (!envelope.classList.contains('is-open')) {
-                envelope.classList.add('is-open');
-                createParticles();
-
-                // Start musikken når kuverten åbnes
-                const music = document.getElementById('bg-music');
-                const toggleBtn = document.getElementById('musicToggleBtn');
-                if (music) {
-                    music.volume = 0.5; // Sæt lydstyrken til et behageligt niveau
-                    music.play().then(() => {
-                        toggleBtn.style.display = 'flex'; // Vis musikkontrollen
-                    }).catch(e => {
-                        console.log("Browser blokerede autoplay af musik:", e);
-                    });
+        audio.volume = 0;
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              updateMusicUI(true);
+              if (fadeIntervalId) clearInterval(fadeIntervalId);
+              let vol = 0;
+              fadeIntervalId = setInterval(() => {
+                try {
+                  vol = Math.min(0.65, vol + 0.05);
+                  audio.volume = vol;
+                  if (vol >= 0.65) {
+                    clearInterval(fadeIntervalId);
+                    fadeIntervalId = null;
+                  }
+                } catch (e) {
+                  clearInterval(fadeIntervalId);
+                  fadeIntervalId = null;
                 }
-            }
+              }, 120);
+            })
+            .catch(() => {
+              updateMusicUI(false);
+            });
+        }
+      } catch (err) {
+        updateMusicUI(false);
+      }
+    }
+
+    /**
+     * Tænder eller slukker for musikken via top-knappen
+     */
+    function toggleMusic() {
+      const audio = document.getElementById('bgMusic');
+      if (!audio) return;
+
+      try {
+        if (fadeIntervalId) {
+          clearInterval(fadeIntervalId);
+          fadeIntervalId = null;
         }
 
-        // Funktion til at tænde/slukke for musikken via knappen i hjørnet
-        function toggleMusic() {
-            const music = document.getElementById('bg-music');
-            const icon = document.getElementById('musicIcon');
-            const text = document.getElementById('musicText');
-
-            if (music.paused) {
-                music.play();
-                icon.innerText = "🔊";
-                text.innerText = "Musik: Til";
-            } else {
-                music.pause();
-                icon.innerText = "🔇";
-                text.innerText = "Musik: Fra";
-            }
+        if (!audio.paused) {
+          userPausedMusic = true;
+          audio.pause();
+          updateMusicUI(false);
+        } else {
+          userPausedMusic = false;
+          startMusicWithFade(true);
         }
+      } catch (err) {
+        updateMusicUI(false);
+      }
+    }
 
-        function handleKeyPress(event) {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                openEnvelope();
-            }
+    /**
+     * Sikrer at stemningsvideoen starter blødt uden lyd (fejler lydløst hvis video.mp4 mangler)
+     */
+    function playAmbientVideoSilently() {
+      const video = document.getElementById('ambientVideo');
+      if (!video) return;
+
+      try {
+        video.muted = true;
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
         }
+      } catch (err) {
+        // Fejler lydløst
+      }
+    }
 
-        // Forhindrer fejl ved gentagne klik efter åbning
-        document.getElementById('invitationEnvelope').addEventListener('click', function(e) {
-            if (this.classList.contains('is-open')) {
-                e.stopPropagation();
-            }
+    /**
+     * Åbner barok-konvolutten i 4 præcise faser:
+     * 1) 0,5 sek. lysglimt + blød gylden forvandling af alle barok-mønstre
+     * 2) Guldseglet løfter sig og fader ud
+     * 3) Venstre og højre kuvertdør glider roligt til hver sin side over 2,4 sek.
+     * 4) Coveret fjernes så gæsten kan scrolle frit i invitationskortet
+     */
+    function openGatefoldEnvelope() {
+      const now = Date.now();
+      if (now - lastTapTimestamp < 450) return;
+      lastTapTimestamp = now;
+
+      if (envelopeIsOpen) return;
+      envelopeIsOpen = true;
+
+      // Forsøg at starte musik og lydløs stemningsvideo ved brugerens klik (iOS Safari)
+      startMusicWithFade(false);
+      playAmbientVideoSilently();
+
+      const cover = document.getElementById('gatefoldCover');
+      const reopenBtn = document.getElementById('reopenEnvelopeBtn');
+      if (!cover) return;
+
+      clearAnimationTimers();
+
+      // Fase 1 (0 ms): 0,5 sek. lysglimt + lang, blød forvandling til varmt guld
+      cover.classList.add('stage-shimmer');
+
+      // Fase 2 (1150 ms): Det ovale guldsegl løfter sig blødt og fader ud
+      animationTimers.push(
+        setTimeout(() => {
+          cover.classList.add('stage-seal-out');
+        }, 1150)
+      );
+
+      // Fase 3 (1550 ms): Begge kuvertdøre og klapper glider roligt til hver sin side over 2,4 sek.
+      animationTimers.push(
+        setTimeout(() => {
+          cover.classList.add('stage-open');
+        }, 1550)
+      );
+
+      // Fase 4 (3950 ms): Coveret fader ud og skjules, og "Se kuvert igen" vises
+      animationTimers.push(
+        setTimeout(() => {
+          cover.classList.add('is-fading-out');
+          if (reopenBtn) {
+            reopenBtn.classList.remove('hidden');
+            reopenBtn.classList.add('inline-flex');
+          }
+          animationTimers.push(
+            setTimeout(() => {
+              cover.classList.add('is-hidden');
+            }, 700)
+          );
+        }, 3950)
+      );
+    }
+
+    /**
+     * Lukker konvolutten helt tæt igen så animationen kan afspilles forfra
+     */
+    function replayGatefoldEnvelope() {
+      const now = Date.now();
+      if (now - lastTapTimestamp < 450) return;
+      lastTapTimestamp = now;
+
+      const cover = document.getElementById('gatefoldCover');
+      const reopenBtn = document.getElementById('reopenEnvelopeBtn');
+      if (!cover) return;
+
+      clearAnimationTimers();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      cover.classList.remove('is-hidden');
+
+      requestAnimationFrame(() => {
+        cover.classList.remove('is-fading-out', 'stage-open', 'stage-seal-out', 'stage-shimmer');
+        if (reopenBtn) {
+          reopenBtn.classList.add('hidden');
+          reopenBtn.classList.remove('inline-flex');
+        }
+        envelopeIsOpen = false;
+      });
+    }
+
+    /**
+     * Opdaterer live nedtællingen hvert sekund
+     */
+    function updateCountdown() {
+      const now = new Date();
+      const diff = Math.max(0, targetEventDate.getTime() - now.getTime());
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      const dEl = document.getElementById('cdDays');
+      const hEl = document.getElementById('cdHours');
+      const mEl = document.getElementById('cdMins');
+      const sEl = document.getElementById('cdSecs');
+
+      if (dEl) dEl.textContent = String(days);
+      if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+      if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+      if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+    }
+
+    /**
+     * Genererer og downloader en .ics kalenderfil til Apple/Google/Outlook Kalender
+     */
+    function downloadCalendarIcs() {
+      try {
+        const names = document.getElementById('cardNames')?.textContent?.trim() || 'Sølvbryllup';
+        const loc = document.getElementById('cardLocation')?.textContent?.trim() || '';
+        const addr = document.getElementById('cardAddress')?.textContent?.trim() || '';
+        const fullLocation = [loc, addr].filter(Boolean).join(', ');
+
+        const formatIcsDate = (dateObj) => {
+          const pad = (n) => String(n).padStart(2, '0');
+          return (
+            dateObj.getUTCFullYear() +
+            pad(dateObj.getUTCMonth() + 1) +
+            pad(dateObj.getUTCDate()) +
+            'T' +
+            pad(dateObj.getUTCHours()) +
+            pad(dateObj.getUTCMinutes()) +
+            '00Z'
+          );
+        };
+
+        const startDate = new Date(targetEventDate.getTime());
+        const endDate = new Date(targetEventDate.getTime() + 7 * 60 * 60 * 1000);
+
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Digitalt Invitationskort//DA',
+          'BEGIN:VEVENT',
+          'DTSTART:' + formatIcsDate(startDate),
+          'DTEND:' + formatIcsDate(endDate),
+          'SUMMARY:Sølvbryllup — ' + names,
+          'LOCATION:' + fullLocation,
+          'DESCRIPTION:Vi glæder os til at fejre vores sølvbryllup sammen med jer!',
+          'END:VEVENT',
+          'END:VCALENDAR',
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'soelvbryllup-invitation.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (err) {
+        // Fejler lydløst i sandkasse-miljøer
+      }
+    }
+
+    /**
+     * Opretter diskrete, svævende sølv- og guld-lysglimt i baggrunden
+     */
+    function initSparkles() {
+      const container = document.getElementById('sparkleLayer');
+      if (!container) return;
+
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'sparkle-dot';
+        const size = 3 + Math.random() * 5;
+        const isGold = i % 3 === 0;
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.left = Math.random() * 100 + '%';
+        dot.style.top = 15 + Math.random() * 85 + '%';
+        dot.style.background = isGold
+          ? 'radial-gradient(circle, rgba(245,215,127,0.95) 0%, rgba(184,137,40,0) 70%)'
+          : 'radial-gradient(circle, rgba(203,213,225,0.9) 0%, rgba(156,163,175,0) 70%)';
+        dot.style.setProperty('--dur', (7 + Math.random() * 6).toFixed(1) + 's');
+        dot.style.setProperty('--delay', (Math.random() * 6).toFixed(1) + 's');
+        container.appendChild(dot);
+      }
+    }
+
+    /**
+     * Åbner og lukker live redigeringsskuffen
+     */
+    function setEditorOpen(open) {
+      const drawer = document.getElementById('editorDrawer');
+      const backdrop = document.getElementById('editorBackdrop');
+      if (!drawer || !backdrop) return;
+
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
         });
-    </script>
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          backdrop.classList.add('hidden');
+        }, 280);
+      }
+    }
+
+    /**
+     * Initialiserer alle knapper, formularer, video og live redigering når siden er klar
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Konvolut-udløsere (native buttons sikrer fuld iOS Safari-kompatibilitet)
+      ['waxSealBtn', 'doorLeftBtn', 'doorRightBtn', 'openPromptBtn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', openGatefoldEnvelope);
+        }
+      });
+
+      // Afspil konvolut igen
+      const reopenBtn = document.getElementById('reopenEnvelopeBtn');
+      if (reopenBtn) {
+        reopenBtn.addEventListener('click', replayGatefoldEnvelope);
+      }
+
+      // Musikknap + blid autoplay-forsøg ved indlæsning og første passive berøring
+      const musicBtn = document.getElementById('musicToggleBtn');
+      if (musicBtn) {
+        musicBtn.addEventListener('click', toggleMusic);
+      }
+
+      startMusicWithFade(false);
+      document.addEventListener(
+        'pointerdown',
+        () => {
+          if (!isMusicPlaying && !userPausedMusic) {
+            startMusicWithFade(false);
+          }
+          playAmbientVideoSilently();
+        },
+        { once: true, passive: true }
+      );
+
+      // Stemningsvideo: skjul placeholder så snart video.mp4 indlæses
+      const ambientVideo = document.getElementById('ambientVideo');
+      const videoPlaceholder = document.getElementById('videoPlaceholder');
+      if (ambientVideo && videoPlaceholder) {
+        const revealVideo = () => {
+          ambientVideo.classList.remove('opacity-0');
+          videoPlaceholder.classList.add('hidden');
+        };
+        ambientVideo.addEventListener('loadeddata', revealVideo);
+        ambientVideo.addEventListener('canplay', revealVideo);
+        if (ambientVideo.readyState >= 2) {
+          revealVideo();
+        }
+      }
+
+      // Kalender-download
+      const icsBtn = document.getElementById('downloadIcsBtn');
+      if (icsBtn) {
+        icsBtn.addEventListener('click', downloadCalendarIcs);
+      }
+
+      // Skift visning af indlejret Google Form direkte på kortet
+      const toggleEmbedBtn = document.getElementById('toggleEmbedFormBtn');
+      const embedContainer = document.getElementById('rsvpEmbedContainer');
+      if (toggleEmbedBtn && embedContainer) {
+        toggleEmbedBtn.addEventListener('click', () => {
+          const isHidden = embedContainer.classList.toggle('hidden');
+          toggleEmbedBtn.textContent = isHidden
+            ? 'Eller vis formularen direkte her på kortet'
+            : 'Skjul formularen her på kortet';
+        });
+      }
+
+      // Redigeringspanel knapper
+      const openEditorBtn = document.getElementById('openEditorBtn');
+      const closeEditorBtn = document.getElementById('closeEditorBtn');
+      const doneEditorBtn = document.getElementById('doneEditorBtn');
+      const editorBackdrop = document.getElementById('editorBackdrop');
+
+      if (openEditorBtn) openEditorBtn.addEventListener('click', () => setEditorOpen(true));
+      if (closeEditorBtn) closeEditorBtn.addEventListener('click', () => setEditorOpen(false));
+      if (doneEditorBtn) doneEditorBtn.addEventListener('click', () => setEditorOpen(false));
+      if (editorBackdrop) editorBackdrop.addEventListener('click', () => setEditorOpen(false));
+
+      // Live opdatering fra redigeringsfelterne
+      const bindings = [
+        ['editMonogram', 'sealMonogram'],
+        ['editNames', 'cardNames'],
+        ['editTagline', 'cardTagline'],
+        ['editDate', 'cardDate'],
+        ['editTime', 'cardTime'],
+        ['editLocation', 'cardLocation'],
+        ['editAddress', 'cardAddress'],
+        ['editRsvpDeadline', 'cardRsvpDeadline'],
+      ];
+
+      bindings.forEach(([inputId, targetId]) => {
+        const inputEl = document.getElementById(inputId);
+        const targetEl = document.getElementById(targetId);
+        if (inputEl && targetEl) {
+          inputEl.addEventListener('input', () => {
+            targetEl.textContent = inputEl.value;
+            if (inputId === 'editNames') {
+              document.title = inputEl.value + ' — Sølvbryllup';
+            }
+          });
+        }
+      });
+
+      // Live opdatering af Google Forms link
+      const rsvpUrlInput = document.getElementById('editRsvpUrl');
+      const rsvpLinkEl = document.getElementById('rsvpExternalLink');
+      const rsvpIframeEl = document.getElementById('rsvpIframe');
+      if (rsvpUrlInput && rsvpLinkEl && rsvpIframeEl) {
+        rsvpUrlInput.addEventListener('input', () => {
+          const rawUrl = rsvpUrlInput.value.trim();
+          if (!rawUrl) return;
+          const cleanUrl = rawUrl.replace(/\/edit(\?.*)?$/, '/viewform');
+          rsvpLinkEl.href = cleanUrl;
+          rsvpIframeEl.src = cleanUrl + (cleanUrl.includes('?') ? '&' : '?') + 'embedded=true';
+        });
+      }
+
+      // Live opdatering af Google Fotos album-link
+      const photoUrlInput = document.getElementById('editPhotoUrl');
+      const photoLinkEl = document.getElementById('photoAlbumLink');
+      if (photoUrlInput && photoLinkEl) {
+        photoUrlInput.addEventListener('input', () => {
+          const rawUrl = photoUrlInput.value.trim();
+          if (rawUrl) {
+            photoLinkEl.href = rawUrl;
+          }
+        });
+      }
+
+      // Live opdatering af nedtællingsdato
+      const isoInput = document.getElementById('editIsoDate');
+      if (isoInput) {
+        isoInput.addEventListener('change', () => {
+          const parsed = new Date(isoInput.value);
+          if (!Number.isNaN(parsed.getTime())) {
+            targetEventDate = parsed;
+            updateCountdown();
+          }
+        });
+      }
+
+      // Lokal lydfil til test i browseren
+      const audioInput = document.getElementById('editAudioFile');
+      if (audioInput) {
+        audioInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          const audio = document.getElementById('bgMusic');
+          if (file && audio) {
+            const objectUrl = URL.createObjectURL(file);
+            audio.src = objectUrl;
+            userPausedMusic = false;
+            startMusicWithFade(true);
+          }
+        });
+      }
+
+      // Lokal videofil (.mp4) til test i browseren
+      const videoInput = document.getElementById('editVideoFile');
+      if (videoInput) {
+        videoInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          const video = document.getElementById('ambientVideo');
+          if (file && video) {
+            const objectUrl = URL.createObjectURL(file);
+            video.src = objectUrl;
+            video.load();
+            playAmbientVideoSilently();
+          }
+        });
+      }
+
+      // Start nedtælling og baggrunds-lysglimt
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      initSparkles();
+    });
+  </script>
 </body>
 </html>
