@@ -423,16 +423,16 @@
           <span class="hidden sm:inline">Se kuvert igen</span>
           <span class="sm:hidden">Kuvert</span>
         </button>
-
+      <!-- Højre side: Se kuvert igen -->
+      <div class="flex items-center gap-2">
         <button
-          id="openEditorBtn"
+          id="reopenEnvelopeBtn"
           type="button"
-          class="pointer-events-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-charcoal/90 backdrop-blur-md border border-charcoal text-ivory text-xs font-medium shadow-sm hover:bg-charcoal transition"
+          class="hidden pointer-events-auto items-center gap-1.5 px-3 py-2 rounded-full bg-ivory/90 backdrop-blur-md border border-silverLight/80 shadow-sm text-charcoal text-xs font-medium hover:bg-white transition"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
-          </svg>
-          <span>Rediger kort</span>
+          <span>✉</span>
+          <span class="hidden sm:inline">Se kuvert igen</span>
+          <span class="sm:hidden">Kuvert</span>
         </button>
       </div>
     </div>
@@ -887,110 +887,7 @@
   </main>
 
   <!-- =========================================================================
-       LIVE REDIGERINGSSKUFFE (SLIDE-OVER PANEL)
-       ========================================================================= -->
-  <div id="editorBackdrop" class="hidden fixed inset-0 z-[80] bg-charcoal/45 backdrop-blur-xs"></div>
-
-  <aside
-    id="editorDrawer"
-    aria-label="Rediger invitationskort"
-    class="fixed top-0 right-0 bottom-0 z-[90] w-full max-w-sm bg-ivory border-l border-silverLight shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
-  >
-    <div class="flex items-center justify-between px-5 py-4 border-b border-silverLight bg-white/80">
-      <div>
-        <h2 class="font-serif text-xl font-semibold text-charcoal">Rediger kort</h2>
-        <p class="text-xs text-silverDark">Ændringer vises med det samme</p>
-      </div>
-      <button
-        id="closeEditorBtn"
-        type="button"
-        aria-label="Luk redigeringspanel"
-        class="w-9 h-9 rounded-full bg-pearl text-charcoal flex items-center justify-center hover:bg-champagne transition"
-      >
-        ✕
-      </button>
-    </div>
-
-    <div class="flex-1 overflow-y-auto p-5 space-y-4 text-sm">
-      <div>
-        <label for="editMonogram" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Monogram på guldsegl</label>
-        <input id="editMonogram" type="text" value="A & K" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
-      </div>
-
-      <div>
-        <label for="editNames" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Parrets navne</label>
-        <input id="editNames" type="text" value="Anh & Khuong" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
-      </div>
-
-      <div>
-        <label for="editTagline" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Underoverskrift / tema</label>
-        <input id="editTagline" type="text" value="25 år i kærlighed — sammen længe" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
-      </div>
-
-      <div>
-        <label for="editDate" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Dato (tekst)</label>
-        <input id="editDate" type="text" value="Tirsdag d. 20. juli 2027" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
-      </div>
-
-      <div>
-        <label for="editIsoDate" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Dato til nedtælling</label>
-        <input id="editIsoDate" type="datetime-local" value="2027-07-20T15:00" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
-      </div>
-
-      <div>
-        <label for="editTime" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Tidspunkt</label>
-        <input id="editTime" type="text" value="Kl. 15:00" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
-      </div>
-
-      <div>
-        <label for="editLocation" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Sted</label>
-        <input id="editLocation" type="text" value="Can Tho, Vietnam" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
-      </div>
-
-      <div>
-        <label for="editAddress" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Adresse</label>
-        <input id="editAddress" type="text" value="Nærmere adresse følger" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
-      </div>
-
-      <div>
-        <label for="editRsvpDeadline" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">S.U.-frist</label>
-        <input id="editRsvpDeadline" type="text" value="Senest tirsdag d. 1. juni 2027" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2" />
-      </div>
-
-      <div>
-        <label for="editRsvpUrl" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Google Forms link (til gæster)</label>
-        <input id="editRsvpUrl" type="url" value="https://docs.google.com/forms/d/19CqujrqS04SfRovjTPWb2GyVsM7gwK-OJlFSzDiYbsk/viewform" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2 text-xs" />
-      </div>
-
-      <div>
-        <label for="editPhotoUrl" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Google Fotos album-link</label>
-        <input id="editPhotoUrl" type="url" value="https://photos.app.goo.gl/1wuMiYTcYGCLy6Hu5" class="w-full rounded-xl border border-silverLight bg-white px-3 py-2 text-xs" />
-      </div>
-
-      <div class="pt-2 border-t border-silverLight space-y-3">
-        <div>
-          <label for="editAudioFile" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Test lokal lydfil (.mp3 / .m4a)</label>
-          <input id="editAudioFile" type="file" accept="audio/*" class="w-full text-xs text-silverDark file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-charcoal file:text-ivory file:text-xs" />
-          <p class="text-[11px] text-silverDark mt-1">På GitHub indlæses <strong>musik.mp3</strong> i samme mappe automatisk.</p>
-        </div>
-
-        <div>
-          <label for="editVideoFile" class="block text-xs font-medium uppercase tracking-wider text-silverDark mb-1">Test lokal videofil (.mp4 uden lyd)</label>
-          <input id="editVideoFile" type="file" accept="video/mp4,video/*" class="w-full text-xs text-silverDark file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-charcoal file:text-ivory file:text-xs" />
-          <p class="text-[11px] text-silverDark mt-1">På GitHub indlæses <strong>video.mp4</strong> i samme mappe automatisk.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="p-4 border-t border-silverLight bg-white/80">
-      <button id="doneEditorBtn" type="button" class="w-full py-2.5 rounded-xl bg-charcoal text-ivory text-sm font-medium hover:bg-charcoal/90 transition">
-        Færdig
-      </button>
-    </div>
-  </aside>
-
-  <!-- =========================================================================
-       JAVASCRIPT: KUVERT-ANIMATION, MUSIK, VIDEO, NEDTÆLLING, .ICS & EDITOR
+       JAVASCRIPT: KUVERT-ANIMATION, MUSIK, VIDEO, NEDTÆLLING & .ICS
        ========================================================================= -->
   <script>
     // Global tilstand for konvolut, animationstimere og musik
@@ -1323,7 +1220,7 @@
     }
 
     /**
-     * Initialiserer alle knapper, formularer, video og live redigering når siden er klar
+     * Initialiserer alle knapper, formularer, video og kalender når siden er klar
      */
     document.addEventListener('DOMContentLoaded', () => {
       // Konvolut-udløsere (native buttons sikrer fuld iOS Safari-kompatibilitet)
@@ -1388,110 +1285,6 @@
           toggleEmbedBtn.textContent = isHidden
             ? 'Eller vis formularen direkte her på kortet'
             : 'Skjul formularen her på kortet';
-        });
-      }
-
-      // Redigeringspanel knapper
-      const openEditorBtn = document.getElementById('openEditorBtn');
-      const closeEditorBtn = document.getElementById('closeEditorBtn');
-      const doneEditorBtn = document.getElementById('doneEditorBtn');
-      const editorBackdrop = document.getElementById('editorBackdrop');
-
-      if (openEditorBtn) openEditorBtn.addEventListener('click', () => setEditorOpen(true));
-      if (closeEditorBtn) closeEditorBtn.addEventListener('click', () => setEditorOpen(false));
-      if (doneEditorBtn) doneEditorBtn.addEventListener('click', () => setEditorOpen(false));
-      if (editorBackdrop) editorBackdrop.addEventListener('click', () => setEditorOpen(false));
-
-      // Live opdatering fra redigeringsfelterne
-      const bindings = [
-        ['editMonogram', 'sealMonogram'],
-        ['editNames', 'cardNames'],
-        ['editTagline', 'cardTagline'],
-        ['editDate', 'cardDate'],
-        ['editTime', 'cardTime'],
-        ['editLocation', 'cardLocation'],
-        ['editAddress', 'cardAddress'],
-        ['editRsvpDeadline', 'cardRsvpDeadline'],
-      ];
-
-      bindings.forEach(([inputId, targetId]) => {
-        const inputEl = document.getElementById(inputId);
-        const targetEl = document.getElementById(targetId);
-        if (inputEl && targetEl) {
-          inputEl.addEventListener('input', () => {
-            targetEl.textContent = inputEl.value;
-            if (inputId === 'editNames') {
-              document.title = inputEl.value + ' — Sølvbryllup';
-            }
-          });
-        }
-      });
-
-      // Live opdatering af Google Forms link
-      const rsvpUrlInput = document.getElementById('editRsvpUrl');
-      const rsvpLinkEl = document.getElementById('rsvpExternalLink');
-      const rsvpIframeEl = document.getElementById('rsvpIframe');
-      if (rsvpUrlInput && rsvpLinkEl && rsvpIframeEl) {
-        rsvpUrlInput.addEventListener('input', () => {
-          const rawUrl = rsvpUrlInput.value.trim();
-          if (!rawUrl) return;
-          const cleanUrl = rawUrl.replace(/\/edit(\?.*)?$/, '/viewform');
-          rsvpLinkEl.href = cleanUrl;
-          rsvpIframeEl.src = cleanUrl + (cleanUrl.includes('?') ? '&' : '?') + 'embedded=true';
-        });
-      }
-
-      // Live opdatering af Google Fotos album-link
-      const photoUrlInput = document.getElementById('editPhotoUrl');
-      const photoLinkEl = document.getElementById('photoAlbumLink');
-      if (photoUrlInput && photoLinkEl) {
-        photoUrlInput.addEventListener('input', () => {
-          const rawUrl = photoUrlInput.value.trim();
-          if (rawUrl) {
-            photoLinkEl.href = rawUrl;
-          }
-        });
-      }
-
-      // Live opdatering af nedtællingsdato
-      const isoInput = document.getElementById('editIsoDate');
-      if (isoInput) {
-        isoInput.addEventListener('change', () => {
-          const parsed = new Date(isoInput.value);
-          if (!Number.isNaN(parsed.getTime())) {
-            targetEventDate = parsed;
-            updateCountdown();
-          }
-        });
-      }
-
-      // Lokal lydfil til test i browseren
-      const audioInput = document.getElementById('editAudioFile');
-      if (audioInput) {
-        audioInput.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          const audio = document.getElementById('bgMusic');
-          if (file && audio) {
-            const objectUrl = URL.createObjectURL(file);
-            audio.src = objectUrl;
-            userPausedMusic = false;
-            startMusicWithFade(true);
-          }
-        });
-      }
-
-      // Lokal videofil (.mp4) til test i browseren
-      const videoInput = document.getElementById('editVideoFile');
-      if (videoInput) {
-        videoInput.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          const video = document.getElementById('ambientVideo');
-          if (file && video) {
-            const objectUrl = URL.createObjectURL(file);
-            video.src = objectUrl;
-            video.load();
-            playAmbientVideoSilently();
-          }
         });
       }
 
