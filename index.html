@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="da">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Anh &amp; Khuong — Kỷ Niệm 25 Năm</title>
+  <title>Anh &amp; Khuong — Sølvbryllup</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -399,7 +399,7 @@
       <button
         id="musicToggleBtn"
         type="button"
-        aria-label="Bật hoặc tắt nhạc nền"
+        aria-label="Tænd eller sluk baggrundsmusik"
         class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-ivory/90 backdrop-blur-md border border-silverLight/80 shadow-sm text-charcoal text-xs font-medium hover:bg-white transition"
       >
         <span id="musicPlayIcon" class="text-goldDeep text-[11px] leading-none">▶</span>
@@ -409,7 +409,7 @@
           <span class="eq-bar"></span>
           <span class="eq-bar"></span>
         </span>
-        <span id="musicLabel">Nhạc</span>
+        <span id="musicLabel">Musik</span>
       </button>
 
       <!-- Højre side: Se kuvert igen -->
@@ -420,8 +420,8 @@
           class="hidden pointer-events-auto items-center gap-1.5 px-3 py-2 rounded-full bg-ivory/90 backdrop-blur-md border border-silverLight/80 shadow-sm text-charcoal text-xs font-medium hover:bg-white transition"
         >
           <span>✉</span>
-          <span class="hidden sm:inline">Xem lại phong bì</span>
-          <span class="sm:hidden">Phong bì</span>
+          <span class="hidden sm:inline">Se kuvert igen</span>
+          <span class="sm:hidden">Kuvert</span>
         </button>
       </div>
     </div>
@@ -430,35 +430,39 @@
   <!-- =========================================================================
        BAROK-GATEFOLD KONVOLUT OVERLAY (SØLVBRYLLUP + OVALT GULDSEGL)
        ========================================================================= -->
-  <section id="gatefoldCover" class="gatefold-cover" aria-label="Phong bì thư mời kỹ thuật số kỷ niệm 25 năm">
-    <!-- Fase 1: 0,5 sek. lysglimt fra midten -->
+  <section id="gatefoldCover" class="gatefold-cover" aria-label="Digital sølvbryllupskonvolut">
+    <!-- Fase 1: 0,5 sek. gyldent lysglimt fra midten -->
     <div class="gold-shimmer-wave" aria-hidden="true"></div>
 
     <!-- Venstre tætsluttende dør -->
     <button
       id="doorLeftBtn"
       type="button"
-      aria-label="Mở phong bì"
+      aria-label="Åbn konvolutten"
       class="gatefold-door gatefold-door-left"
     >
       <!-- Symmetrisk venstre barok-filigran i børstet sølv -->
       <svg class="filigree-svg pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 200 600" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
         <g stroke="#9DA6B2" stroke-width="1.45" stroke-linecap="round">
+          <!-- Øvre krøller -->
           <path d="M196 185 C155 180, 128 152, 138 122 C148 94, 182 102, 176 130 C172 146, 152 148, 146 136" />
           <path d="M194 218 C142 214, 96 192, 92 156 C88 122, 124 106, 142 128" opacity="0.85" />
           <circle cx="118" cy="112" r="2.2" fill="#9DA6B2" stroke="none" />
           <circle cx="152" cy="198" r="2" fill="#9DA6B2" stroke="none" />
 
+          <!-- Midterste barok-medaljon omkring seglet -->
           <path d="M198 300 C162 296, 136 266, 146 238 C154 214, 182 224, 174 248" />
           <path d="M198 300 C162 304, 136 334, 146 362 C154 386, 182 376, 174 352" />
           <path d="M172 268 C134 252, 102 268, 102 300 C102 332, 134 348, 172 332" opacity="0.9" />
           <circle cx="126" cy="300" r="2.5" fill="#9DA6B2" stroke="none" />
 
+          <!-- Nedre krøller -->
           <path d="M196 415 C155 420, 128 448, 138 478 C148 506, 182 498, 176 470 C172 454, 152 452, 146 464" />
           <path d="M194 382 C142 386, 96 408, 92 444 C88 478, 124 494, 142 472" opacity="0.85" />
           <circle cx="118" cy="488" r="2.2" fill="#9DA6B2" stroke="none" />
           <circle cx="152" cy="402" r="2" fill="#9DA6B2" stroke="none" />
 
+          <!-- Diskret lodret sølvkant ved midterlinjen -->
           <path d="M192 70 L192 530" stroke-width="0.9" opacity="0.55" />
         </g>
       </svg>
@@ -468,26 +472,30 @@
     <button
       id="doorRightBtn"
       type="button"
-      aria-label="Mở phong bì"
+      aria-label="Åbn konvolutten"
       class="gatefold-door gatefold-door-right"
     >
       <svg class="filigree-svg pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 200 600" preserveAspectRatio="xMinYMid slice" fill="none" aria-hidden="true">
         <g stroke="#9DA6B2" stroke-width="1.45" stroke-linecap="round">
+          <!-- Øvre krøller -->
           <path d="M4 185 C45 180, 72 152, 62 122 C52 94, 18 102, 24 130 C28 146, 48 148, 54 136" />
           <path d="M6 218 C58 214, 104 192, 108 156 C112 122, 76 106, 58 128" opacity="0.85" />
           <circle cx="82" cy="112" r="2.2" fill="#9DA6B2" stroke="none" />
           <circle cx="48" cy="198" r="2" fill="#9DA6B2" stroke="none" />
 
+          <!-- Midterste barok-medaljon omkring seglet -->
           <path d="M2 300 C38 296, 64 266, 54 238 C46 214, 18 224, 26 248" />
           <path d="M2 300 C38 304, 64 334, 54 362 C46 386, 18 376, 26 352" />
           <path d="M28 268 C66 252, 98 268, 98 300 C98 332, 66 348, 28 332" opacity="0.9" />
           <circle cx="74" cy="300" r="2.5" fill="#9DA6B2" stroke="none" />
 
+          <!-- Nedre krøller -->
           <path d="M4 415 C45 420, 72 448, 62 478 C52 506, 18 498, 24 470 C28 454, 48 452, 54 464" />
           <path d="M6 382 C58 386, 104 408, 108 444 C112 478, 76 494, 58 472" opacity="0.85" />
           <circle cx="82" cy="488" r="2.2" fill="#9DA6B2" stroke="none" />
           <circle cx="48" cy="402" r="2" fill="#9DA6B2" stroke="none" />
 
+          <!-- Diskret lodret sølvkant ved midterlinjen -->
           <path d="M8 70 L8 530" stroke-width="0.9" opacity="0.55" />
         </g>
       </svg>
@@ -505,6 +513,7 @@
         <polygon points="0,0 400,0 200,162" fill="url(#topFlapGrad)" />
         <polyline points="8,4 200,152 392,4" fill="none" stroke="#B5BCC6" stroke-width="1.2" />
       </svg>
+      <!-- Lille fleur-de-lis sølv-ornament i spidsen af øverste klap -->
       <svg class="top-ornament absolute left-1/2 -translate-x-1/2 bottom-7 w-9 h-9" viewBox="0 0 48 48" fill="none">
         <path d="M24 8 C20 15, 20 24, 24 34 C28 24, 28 15, 24 8 Z" stroke="#96A0AD" stroke-width="1.5" />
         <path d="M24 27 C17 20, 10 22, 11 28 C12 33, 19 32, 24 27 Z" stroke="#96A0AD" stroke-width="1.4" />
@@ -532,11 +541,12 @@
       <button
         id="waxSealBtn"
         type="button"
-        aria-label="Chạm vào dấu niêm phong vàng để mở thiệp"
+        aria-label="Tryk på guldseglet for at åbne invitationen"
         class="wax-seal-btn"
       >
         <svg class="w-full h-full overflow-visible" viewBox="0 0 130 144" aria-hidden="true">
           <defs>
+            <!-- Antik/børstet guld-gradient til ydre støbt voks -->
             <radialGradient id="goldWaxOuter" cx="35%" cy="30%" r="70%">
               <stop offset="0%" stop-color="#FAF0C8" />
               <stop offset="28%" stop-color="#E6C36B" />
@@ -544,12 +554,14 @@
               <stop offset="100%" stop-color="#7A570E" />
             </radialGradient>
 
+            <!-- Dyb præget inderramme -->
             <radialGradient id="goldWaxInner" cx="42%" cy="35%" r="65%">
               <stop offset="0%" stop-color="#F6E2A1" />
               <stop offset="45%" stop-color="#D2A744" />
               <stop offset="100%" stop-color="#8C6514" />
             </radialGradient>
 
+            <!-- Blød glans på kanten -->
             <linearGradient id="goldRimHighlight" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#FFF9E0" stop-opacity="0.9" />
               <stop offset="50%" stop-color="#D8AF4B" stop-opacity="0.35" />
@@ -557,6 +569,7 @@
             </linearGradient>
           </defs>
 
+          <!-- Uregelmæssigt håndstøbt, let oval yderkant -->
           <path
             d="M65,6
                C86,5 106,15 116,34
@@ -571,6 +584,7 @@
             stroke-width="1.8"
           />
 
+          <!-- Ujævn voks-ring / støbekant -->
           <path
             d="M65,15
                C83,14 99,24 107,40
@@ -586,6 +600,7 @@
             stroke-width="2"
           />
 
+          <!-- Indre præget oval flade -->
           <ellipse
             cx="65"
             cy="72"
@@ -607,6 +622,7 @@
             stroke-width="1"
           />
 
+          <!-- Diskret top- og bundstjerne i seglet -->
           <circle cx="65" cy="34" r="2" fill="#FFF4C8" opacity="0.8" />
           <circle cx="65" cy="110" r="2" fill="#FFF4C8" opacity="0.8" />
         </svg>
@@ -639,7 +655,7 @@
         type="button"
         class="pointer-events-auto inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ivory/95 backdrop-blur-md border border-silverLight shadow-md text-charcoal text-sm font-medium tracking-wide hover:bg-white active:scale-95 transition"
       >
-        <span>Chạm vào dấu niêm phong để mở</span>
+        <span>Tryk på seglet for at åbne</span>
       </button>
     </div>
   </section>
@@ -650,7 +666,7 @@
   <div id="sparkleLayer" class="pointer-events-none fixed inset-0 overflow-hidden z-[4]" aria-hidden="true"></div>
 
   <!-- =========================================================================
-       SELVE INVITATIONSKORTET (KỶ NIỆM 25 NĂM)
+       SELVE INVITATIONSKORTET (SØLVBRYLLUP)
        ========================================================================= -->
   <main class="relative z-10 min-h-dvh px-3.5 pt-20 pb-16 sm:px-6 sm:pt-24 sm:pb-24 flex justify-center">
     <article class="paper-texture relative w-full max-w-2xl rounded-[28px] border border-silverLight/90 shadow-[0_24px_65px_-20px_rgba(46,50,56,0.18)] overflow-hidden">
@@ -668,11 +684,11 @@
             <circle cx="84" cy="18" r="2" fill="#9CA3AF" />
           </svg>
           <p id="cardSubtitle" class="text-xs sm:text-sm uppercase tracking-[0.28em] text-silverDark font-medium">
-            Thiệp Mời Kỷ Niệm 25 Năm
+            Invitation til Sølvbryllup
           </p>
         </div>
 
-        <!-- Parrets navne, Kỷ Niệm 25 Năm og invitationstekst -->
+        <!-- Parrets navne og 25-års jubilæum -->
         <div class="relative space-y-3 py-2">
           <!-- Forslag 2: Diskret AK-vandmærke i baggrunden (aldrig klippet) -->
           <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible" aria-hidden="true">
@@ -687,10 +703,10 @@
             Anh &amp; Khuong
           </h1>
           <p id="cardTagline" class="relative z-10 font-serif italic text-xl sm:text-2xl text-goldDeep">
-            Kỷ Niệm 25 Năm
+            25 år i kærlighed — sammen længe
           </p>
           <p id="cardWelcome" class="relative z-10 max-w-lg mx-auto text-sm sm:text-base text-silverDark leading-relaxed pt-2">
-            Trân trọng kính mời gia đình và các anh chị em đến dự tiệc kỷ niệm 25 năm đám cưới.
+            Det er os en stor glæde at invitere familie og nære venner til at fejre vores sølvbryllup med god mad, varme minder og festlig stemning.
           </p>
         </div>
 
@@ -715,8 +731,8 @@
                 <svg class="w-8 h-8 text-goldDeep/70 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
                 </svg>
-                <p class="font-serif italic text-base text-charcoal">Video không tiếng</p>
-                <p class="text-[11px] text-silverDark mt-0.5">Tải lên dưới tên <strong>video.mp4</strong> trên GitHub</p>
+                <p class="font-serif italic text-base text-charcoal">Stemningsvideo uden lyd</p>
+                <p class="text-[11px] text-silverDark mt-0.5">Uploades som <strong>video.mp4</strong> på GitHub</p>
               </div>
             </div>
           </div>
@@ -724,23 +740,23 @@
 
         <!-- Live nedtælling -->
         <div class="bg-white/70 backdrop-blur-sm border border-silverLight/80 rounded-2xl p-4 sm:p-5 max-w-md mx-auto shadow-sm">
-          <p class="text-[11px] uppercase tracking-[0.24em] text-silverDark mb-3">Đếm ngược đến ngày trọng đại</p>
+          <p class="text-[11px] uppercase tracking-[0.24em] text-silverDark mb-3">Nedtælling til den store dag</p>
           <div class="grid grid-cols-4 gap-2 sm:gap-3">
             <div class="rounded-xl bg-ivory border border-silverLight/60 py-2.5">
               <div id="cdDays" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">--</div>
-              <div class="text-[10px] uppercase tracking-widest text-silverDark">Ngày</div>
+              <div class="text-[10px] uppercase tracking-widest text-silverDark">Dage</div>
             </div>
             <div class="rounded-xl bg-ivory border border-silverLight/60 py-2.5">
               <div id="cdHours" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">--</div>
-              <div class="text-[10px] uppercase tracking-widest text-silverDark">Giờ</div>
+              <div class="text-[10px] uppercase tracking-widest text-silverDark">Timer</div>
             </div>
             <div class="rounded-xl bg-ivory border border-silverLight/60 py-2.5">
               <div id="cdMins" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">--</div>
-              <div class="text-[10px] uppercase tracking-widest text-silverDark">Phút</div>
+              <div class="text-[10px] uppercase tracking-widest text-silverDark">Min</div>
             </div>
             <div class="rounded-xl bg-ivory border border-silverLight/60 py-2.5">
               <div id="cdSecs" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">--</div>
-              <div class="text-[10px] uppercase tracking-widest text-silverDark">Giây</div>
+              <div class="text-[10px] uppercase tracking-widest text-silverDark">Sek</div>
             </div>
           </div>
         </div>
@@ -748,14 +764,14 @@
         <!-- Dato og lokation -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
           <div class="rounded-2xl bg-white/75 border border-silverLight/80 p-5 space-y-1.5">
-            <p class="text-[11px] uppercase tracking-[0.2em] text-goldDeep font-semibold">Thời gian</p>
-            <p id="cardDate" class="font-serif text-2xl font-semibold text-charcoal">Thứ Ba, ngày 20 tháng 7 năm 2027</p>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-goldDeep font-semibold">Hvornår</p>
+            <p id="cardDate" class="font-serif text-2xl font-semibold text-charcoal">Tirsdag d. 20. juli 2027</p>
           </div>
 
           <div class="rounded-2xl bg-white/75 border border-silverLight/80 p-5 space-y-1.5">
-            <p class="text-[11px] uppercase tracking-[0.2em] text-goldDeep font-semibold">Địa điểm</p>
-            <p id="cardLocation" class="font-serif text-2xl font-semibold text-charcoal">Cần Thơ, Việt Nam</p>
-            <p id="cardAddress" class="text-sm text-silverDark">Địa chỉ chi tiết sẽ thông báo sau</p>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-goldDeep font-semibold">Hvor</p>
+            <p id="cardLocation" class="font-serif text-2xl font-semibold text-charcoal">Can Tho, Vietnam</p>
+            <p id="cardAddress" class="text-sm text-silverDark">Nærmere adresse følger</p>
           </div>
         </div>
 
@@ -769,7 +785,7 @@
             <svg class="w-4 h-4 text-goldSoft" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
             </svg>
-            <span>Lưu vào lịch (.ics)</span>
+            <span>Gem i kalender (.ics)</span>
           </button>
         </div>
 
@@ -783,14 +799,14 @@
         <!-- RSVP / S.U. Formular (Google Forms) -->
         <section class="space-y-5 max-w-md mx-auto">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.24em] text-silverDark">Xác nhận tham dự</p>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1">Xác Nhận Tham Dự (RSVP)</h2>
-            <p id="cardRsvpDeadline" class="text-sm text-silverDark mt-1">Chậm nhất Thứ Hai, ngày 1 tháng 3 năm 2027</p>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-silverDark">Tilmelding</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1">S.U. — Svar Udbedes</h2>
+            <p id="cardRsvpDeadline" class="text-sm text-silverDark mt-1">Senest mandag d. 1. marts 2027</p>
           </div>
 
           <div class="space-y-3 bg-white/80 border border-silverLight/80 rounded-2xl p-5 sm:p-6 shadow-sm text-center">
             <p class="text-sm text-silverDark leading-relaxed">
-              Nhấp vào nút bên dưới để báo cho chúng tôi biết bạn có tham dự không, số lượng khách cũng như lưu ý dị ứng nếu có.
+              Klik på knappen herunder for at give os besked om I deltager, antal personer samt eventuelle allergier.
             </p>
 
             <!-- Primær knap til Google Forms (åbner i ny fane — bedst på iPhone) -->
@@ -801,7 +817,7 @@
               rel="noopener noreferrer"
               class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#B88928] to-[#D4AF37] text-white font-medium text-sm shadow-sm hover:opacity-95 active:scale-[0.99] transition"
             >
-              <span>Điền xác nhận tham dự (Google Forms)</span>
+              <span>Udfyld tilmelding (Google Forms)</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
               </svg>
@@ -813,7 +829,7 @@
               type="button"
               class="w-full py-2.5 px-4 rounded-xl bg-ivory border border-silverLight text-charcoal text-xs font-medium hover:bg-pearl transition"
             >
-              Hoặc hiển thị biểu mẫu ngay trên thiệp
+              Eller vis formularen direkte her på kortet
             </button>
 
             <!-- Indlejret Google Form iframe (skjult som standard for pænere mobil-scroll) -->
@@ -822,11 +838,11 @@
                 <iframe
                   id="rsvpIframe"
                   src="https://docs.google.com/forms/d/19CqujrqS04SfRovjTPWb2GyVsM7gwK-OJlFSzDiYbsk/viewform?embedded=true"
-                  title="Biểu mẫu xác nhận tham dự kỷ niệm 25 năm"
+                  title="Tilmeldingsformular til sølvbryllup"
                   class="w-full h-[540px] border-0"
                   loading="lazy"
                 >
-                  Đang tải biểu mẫu...
+                  Indlæser formular...
                 </iframe>
               </div>
             </div>
@@ -843,14 +859,14 @@
         <!-- Fælles fotoalbum (Google Fotos) -->
         <section class="space-y-5 max-w-md mx-auto">
           <div>
-            <p class="text-[11px] uppercase tracking-[0.24em] text-silverDark">Kỷ niệm trong ngày</p>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1">Chia sẻ hình ảnh của bạn</h2>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-silverDark">Minder fra dagen</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1">Del jeres billeder</h2>
             <p class="text-sm text-goldDeep font-serif italic text-lg mt-0.5">Kỷ niệm 25 năm</p>
           </div>
 
           <div class="space-y-4 bg-white/80 border border-silverLight/80 rounded-2xl p-5 sm:p-6 shadow-sm text-center">
             <p class="text-sm text-silverDark leading-relaxed">
-              Hãy chụp thật nhiều ảnh và video trong suốt ngày vui — và tải lên album Google Photos chung của chúng mình để lưu giữ mọi khoảnh khắc tại một nơi.
+              Tag endelig masser af billeder og videoer i løbet af dagen — og upload dem gerne i vores fælles Google Fotos-album, så vi kan samle alle minderne ét sted.
             </p>
 
             <a
@@ -864,14 +880,14 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
               </svg>
-              <span>Tải ảnh lên (Google Photos)</span>
+              <span>Upload billeder (Google Fotos)</span>
             </a>
           </div>
         </section>
 
         <!-- Bundtekst + Forslag 3: AK-signatur -->
         <footer class="pt-4 space-y-3 text-xs text-silverDark/80 font-serif italic text-base">
-          <p>Chúng tôi vô cùng mong chờ được chung vui ngày đặc biệt này cùng mọi người</p>
+          <p>Vi glæder os uendeligt meget til at fejre dagen med jer</p>
           <div class="flex justify-center pt-1">
             <img
               src="ak-logo.png"
@@ -889,6 +905,7 @@
        JAVASCRIPT: KUVERT-ANIMATION, MUSIK, VIDEO, NEDTÆLLING & .ICS
        ========================================================================= -->
   <script>
+    // Global tilstand for konvolut, animationstimere og musik
     let envelopeIsOpen = false;
     let lastTapTimestamp = 0;
     let animationTimers = [];
@@ -897,11 +914,17 @@
     let fadeIntervalId = null;
     let targetEventDate = new Date('2027-07-20T15:00:00');
 
+    /**
+     * Rydder alle igangværende animationstimere, så replay altid starter rent
+     */
     function clearAnimationTimers() {
       animationTimers.forEach((id) => clearTimeout(id));
       animationTimers = [];
     }
 
+    /**
+     * Opdaterer musikknappens visuelle status (play/pause + equalizer)
+     */
     function updateMusicUI(playing) {
       isMusicPlaying = playing;
       const playIcon = document.getElementById('musicPlayIcon');
@@ -910,9 +933,12 @@
 
       if (playIcon) playIcon.textContent = playing ? '❚❚' : '▶';
       if (eq) eq.classList.toggle('is-playing', playing);
-      if (label) label.textContent = playing ? 'Đang phát' : 'Nhạc';
+      if (label) label.textContent = playing ? 'Spiller' : 'Musik';
     }
 
+    /**
+     * Starter baggrundsmusikken med blød fade-in (fejler lydløst hvis musik.mp3 mangler)
+     */
     function startMusicWithFade(forceStart = false) {
       if (userPausedMusic && !forceStart) return;
       const audio = document.getElementById('bgMusic');
@@ -955,6 +981,9 @@
       }
     }
 
+    /**
+     * Tænder eller slukker for musikken via top-knappen
+     */
     function toggleMusic() {
       const audio = document.getElementById('bgMusic');
       if (!audio) return;
@@ -978,6 +1007,9 @@
       }
     }
 
+    /**
+     * Sikrer at stemningsvideoen starter blødt uden lyd (fejler lydløst hvis video.mp4 mangler)
+     */
     function playAmbientVideoSilently() {
       const video = document.getElementById('ambientVideo');
       if (!video) return;
@@ -993,6 +1025,13 @@
       }
     }
 
+    /**
+     * Åbner barok-konvolutten i 4 præcise faser:
+     * 1) 0,5 sek. lysglimt + blød gylden forvandling af alle barok-mønstre
+     * 2) Guldseglet løfter sig og fader ud
+     * 3) Venstre og højre kuvertdør glider roligt til hver sin side over 2,4 sek.
+     * 4) Coveret fjernes så gæsten kan scrolle frit i invitationskortet
+     */
     function openGatefoldEnvelope() {
       const now = Date.now();
       if (now - lastTapTimestamp < 450) return;
@@ -1001,6 +1040,7 @@
       if (envelopeIsOpen) return;
       envelopeIsOpen = true;
 
+      // Forsøg at starte musik og lydløs stemningsvideo ved brugerens klik (iOS Safari)
       startMusicWithFade(false);
       playAmbientVideoSilently();
 
@@ -1010,20 +1050,24 @@
 
       clearAnimationTimers();
 
+      // Fase 1 (0 ms): 0,5 sek. lysglimt + lang, blød forvandling til varmt guld
       cover.classList.add('stage-shimmer');
 
+      // Fase 2 (1150 ms): Det ovale guldsegl løfter sig blødt og fader ud
       animationTimers.push(
         setTimeout(() => {
           cover.classList.add('stage-seal-out');
         }, 1150)
       );
 
+      // Fase 3 (1550 ms): Begge kuvertdøre og klapper glider roligt til hver sin side over 2,4 sek.
       animationTimers.push(
         setTimeout(() => {
           cover.classList.add('stage-open');
         }, 1550)
       );
 
+      // Fase 4 (3950 ms): Coveret fader ud og skjules, og "Se kuvert igen" vises
       animationTimers.push(
         setTimeout(() => {
           cover.classList.add('is-fading-out');
@@ -1040,6 +1084,9 @@
       );
     }
 
+    /**
+     * Lukker konvolutten helt tæt igen så animationen kan afspilles forfra
+     */
     function replayGatefoldEnvelope() {
       const now = Date.now();
       if (now - lastTapTimestamp < 450) return;
@@ -1063,6 +1110,9 @@
       });
     }
 
+    /**
+     * Opdaterer live nedtællingen hvert sekund
+     */
     function updateCountdown() {
       const now = new Date();
       const diff = Math.max(0, targetEventDate.getTime() - now.getTime());
@@ -1083,9 +1133,12 @@
       if (sEl) sEl.textContent = String(secs).padStart(2, '0');
     }
 
+    /**
+     * Genererer og downloader en .ics kalenderfil til Apple/Google/Outlook Kalender
+     */
     function downloadCalendarIcs() {
       try {
-        const names = document.getElementById('cardNames')?.textContent?.trim() || 'Kỷ Niệm 25 Năm';
+        const names = document.getElementById('cardNames')?.textContent?.trim() || 'Sølvbryllup';
         const loc = document.getElementById('cardLocation')?.textContent?.trim() || '';
         const addr = document.getElementById('cardAddress')?.textContent?.trim() || '';
         const fullLocation = [loc, addr].filter(Boolean).join(', ');
@@ -1109,13 +1162,13 @@
         const icsContent = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
-          'PRODID:-//Digitalt Invitationskort//VI',
+          'PRODID:-//Digitalt Invitationskort//DA',
           'BEGIN:VEVENT',
           'DTSTART:' + formatIcsDate(startDate),
           'DTEND:' + formatIcsDate(endDate),
-          'SUMMARY:Kỷ Niệm 25 Năm — ' + names,
+          'SUMMARY:Sølvbryllup — ' + names,
           'LOCATION:' + fullLocation,
-          'DESCRIPTION:Trân trọng kính mời gia đình và các anh chị em đến dự tiệc kỷ niệm 25 năm đám cưới.',
+          'DESCRIPTION:Vi glæder os til at fejre vores sølvbryllup sammen med jer!',
           'END:VEVENT',
           'END:VCALENDAR',
         ].join('\r\n');
@@ -1124,7 +1177,7 @@
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = 'ky-niem-25-nam.ics';
+        link.download = 'soelvbryllup-invitation.ics';
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -1134,6 +1187,9 @@
       }
     }
 
+    /**
+     * Opretter diskrete, svævende sølv- og guld-lysglimt i baggrunden
+     */
     function initSparkles() {
       const container = document.getElementById('sparkleLayer');
       if (!container) return;
@@ -1157,7 +1213,11 @@
       }
     }
 
+    /**
+     * Initialiserer alle knapper, formularer, video og kalender når siden er klar
+     */
     document.addEventListener('DOMContentLoaded', () => {
+      // Konvolut-udløsere (native buttons sikrer fuld iOS Safari-kompatibilitet)
       ['waxSealBtn', 'doorLeftBtn', 'doorRightBtn', 'openPromptBtn'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
@@ -1165,11 +1225,13 @@
         }
       });
 
+      // Afspil konvolut igen
       const reopenBtn = document.getElementById('reopenEnvelopeBtn');
       if (reopenBtn) {
         reopenBtn.addEventListener('click', replayGatefoldEnvelope);
       }
 
+      // Musikknap + blid autoplay-forsøg ved indlæsning og første passive berøring
       const musicBtn = document.getElementById('musicToggleBtn');
       if (musicBtn) {
         musicBtn.addEventListener('click', toggleMusic);
@@ -1187,6 +1249,7 @@
         { once: true, passive: true }
       );
 
+      // Stemningsvideo: skjul placeholder så snart video.mp4 indlæses
       const ambientVideo = document.getElementById('ambientVideo');
       const videoPlaceholder = document.getElementById('videoPlaceholder');
       if (ambientVideo && videoPlaceholder) {
@@ -1201,22 +1264,25 @@
         }
       }
 
+      // Kalender-download
       const icsBtn = document.getElementById('downloadIcsBtn');
       if (icsBtn) {
         icsBtn.addEventListener('click', downloadCalendarIcs);
       }
 
+      // Skift visning af indlejret Google Form direkte på kortet
       const toggleEmbedBtn = document.getElementById('toggleEmbedFormBtn');
       const embedContainer = document.getElementById('rsvpEmbedContainer');
       if (toggleEmbedBtn && embedContainer) {
         toggleEmbedBtn.addEventListener('click', () => {
           const isHidden = embedContainer.classList.toggle('hidden');
           toggleEmbedBtn.textContent = isHidden
-            ? 'Hoặc hiển thị biểu mẫu ngay trên thiệp'
-            : 'Ẩn biểu mẫu trên thiệp';
+            ? 'Eller vis formularen direkte her på kortet'
+            : 'Skjul formularen her på kortet';
         });
       }
 
+      // Start nedtælling og baggrunds-lysglimt
       updateCountdown();
       setInterval(updateCountdown, 1000);
       initSparkles();
