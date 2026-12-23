@@ -627,14 +627,24 @@
           <circle cx="65" cy="110" r="2" fill="#FFF4C8" opacity="0.8" />
         </svg>
 
-        <!-- Monogram præget oven på seglet -->
-        <span
+        <!-- Monogram præget oven på seglet (bruger ak-logo.png med fallback til A & K) -->
+        <div
           id="sealMonogram"
-          class="pointer-events-none absolute inset-0 flex items-center justify-center font-serif italic font-semibold text-[25px] tracking-wide text-[#FFF8DF]"
-          style="text-shadow: 0 1px 2px rgba(74, 51, 6, 0.85), 0 -1px 0 rgba(255, 248, 220, 0.55);"
+          class="pointer-events-none absolute inset-0 flex items-center justify-center"
         >
-          A &amp; K
-        </span>
+          <img
+            src="ak-logo.png"
+            alt="AK monogram"
+            class="w-16 h-16 object-contain mix-blend-multiply opacity-90 drop-shadow-[0_1px_1px_rgba(255,248,220,0.65)]"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span
+            class="hidden font-serif italic font-semibold text-[25px] tracking-wide text-[#FFF8DF]"
+            style="text-shadow: 0 1px 2px rgba(74, 51, 6, 0.85), 0 -1px 0 rgba(255, 248, 220, 0.55);"
+          >
+            A &amp; K
+          </span>
+        </div>
       </button>
     </div>
 
@@ -679,14 +689,23 @@
         </div>
 
         <!-- Parrets navne og 25-års jubilæum -->
-        <div class="space-y-3">
-          <h1 id="cardNames" class="font-script text-5xl sm:text-7xl text-charcoal leading-tight">
+        <div class="relative space-y-3 py-2">
+          <!-- Forslag 2: Diskret AK-vandmærke i baggrunden (aldrig klippet) -->
+          <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible" aria-hidden="true">
+            <img
+              src="ak-logo.png"
+              alt=""
+              class="w-60 sm:w-72 h-auto max-w-full object-contain mix-blend-multiply opacity-[0.12] select-none"
+              onerror="this.style.display='none';"
+            />
+          </div>
+          <h1 id="cardNames" class="relative z-10 font-script text-5xl sm:text-7xl text-charcoal leading-tight">
             Anh &amp; Khuong
           </h1>
-          <p id="cardTagline" class="font-serif italic text-xl sm:text-2xl text-goldDeep">
+          <p id="cardTagline" class="relative z-10 font-serif italic text-xl sm:text-2xl text-goldDeep">
             25 år i kærlighed — sammen længe
           </p>
-          <p id="cardWelcome" class="max-w-lg mx-auto text-sm sm:text-base text-silverDark leading-relaxed pt-2">
+          <p id="cardWelcome" class="relative z-10 max-w-lg mx-auto text-sm sm:text-base text-silverDark leading-relaxed pt-2">
             Det er os en stor glæde at invitere familie og nære venner til at fejre vores sølvbryllup med god mad, varme minder og festlig stemning.
           </p>
         </div>
@@ -866,9 +885,17 @@
           </div>
         </section>
 
-        <!-- Bundtekst -->
-        <footer class="pt-4 text-xs text-silverDark/80 font-serif italic text-base">
-          Vi glæder os uendeligt meget til at fejre dagen med jer
+        <!-- Bundtekst + Forslag 3: AK-signatur -->
+        <footer class="pt-4 space-y-3 text-xs text-silverDark/80 font-serif italic text-base">
+          <p>Vi glæder os uendeligt meget til at fejre dagen med jer</p>
+          <div class="flex justify-center pt-1">
+            <img
+              src="ak-logo.png"
+              alt="AK monogram"
+              class="h-20 sm:h-24 w-auto max-w-full object-contain mix-blend-multiply opacity-85"
+              onerror="this.style.display='none';"
+            />
+          </div>
         </footer>
       </div>
     </article>
