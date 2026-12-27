@@ -691,7 +691,7 @@
 
         <!-- Parrets navne og 25-års jubilæum -->
         <div class="relative space-y-3 py-2">
-          <!-- Forslag 2: Diskret AK-vandmærke i baggrunden (aldrig klippet) -->
+          <!-- Diskret AK-vandmærke i baggrunden (aldrig klippet) -->
           <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible" aria-hidden="true">
             <img
               src="ak-logo.png"
@@ -886,16 +886,15 @@
           </div>
         </section>
 
-        <!-- Bundtekst + KA-signatur (uploades som ka-logo.jpg i samme mappe på GitHub) -->
+        <!-- Bundtekst + KA-signatur (understøtter både ka-logo.png og ka-logo.jpg) -->
         <footer class="pt-4 space-y-3 text-xs text-silverDark/80 font-serif italic text-base">
           <p>Vi glæder os uendeligt meget til at fejre dagen med jer</p>
-          <div class="flex justify-center pt-1">
+          <div class="flex justify-center pt-2">
             <img
-              src="ka-logo.jpg"
+              id="kaFooterLogo"
               alt="KA monogram"
-              class="h-24 sm:h-28 w-auto max-w-full object-contain mix-blend-multiply opacity-90"
-              style="filter: grayscale(1) brightness(0.88) contrast(6) invert(1);"
-              onerror="this.style.display='none';"
+              class="hidden opacity-0 h-[76px] sm:h-[88px] w-auto max-w-[210px] sm:max-w-[250px] object-contain transition-opacity duration-500 select-none"
+              style="filter: drop-shadow(0 1px 1.5px rgba(94, 65, 8, 0.24));"
             />
           </div>
         </footer>
@@ -1216,6 +1215,213 @@
     }
 
     /**
+     * Indlæser KA-signaturlogoet (prøver først ka-logo.png, derefter ka-logo.jpg).
+     * Hvis billedet har en mørk baggrund, fjernes den automatisk til en 100 %
+     * gennemsigtig PNG i metallisk guld, og overskydende luft beskæres for perfekt centrering.
+     */
+    function initGoldKaLogo() {
+      const targetImg = document.getElementById('kaFooterLogo');
+      if (!targetImg) return;
+
+      const candidates = ['ka-logo.png', 'ka-logo.jpg'];
+      let index = 0;
+
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const goldStops = [
+        { t: 0.0, r: 140, g: 101, b: 20 },  // Dybt antik guld (#8C6514)
+        { t: 0.28, r: 200, g: 155, b: 50 }, // Varmt børstet guld (#C89B32)
+        { t: 0.5, r: 224, g: 188, b: 91 },  // Lyst metallisk guld (#E0BC5B)
+        { t: 0.74, r: 184, g: 137, b: 40 }, // Kortets guldfarve (#B88928)
+        { t: 1.0, r: 133, g: 95, b: 18 },   // Mørk guld-afslutning (#855F12)
+      ];
+
+      function sampleGold(u) {
+        const clamped = Math.max(0, Math.min(1, u));
+        for (let i = 0; i < goldStops.length - 1; i++) {
+          const s0 = goldStops[i];
+          const s1 = goldStops[i + 1];
+          if (clamped >= s0.t && clamped <= s1.t) {
+            const local = (clamped - s0.t) / (s1.t - s0.t);
+            return [
+              lerp(s0.r, s1.r, local),
+              lerp(s0.g, s1.g, local),
+              lerp(s0.b, s1.b, local),
+            ];
+          }
+        }
+        const last = goldStops[goldStops.length - 1];
+        return [last.r, last.g, last.b];
+      }
+
+      function revealLogo() {
+        targetImg.classList.remove('hidden');
+        requestAnimationFrame(() => targetImg.classList.remove('opacity-0'));
+      }
+
+      function processLoadedImage(img) {
+        try {
+          const maxDim = 960;
+          const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+          const w = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+          const h = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          if (!ctx) throw new Error('No 2D context');
+
+          ctx.drawImage(img, 0, 0, w, h);
+          const data = ctx.getImageData(0, 0, w, h).data;
+
+          // Mål de 4 hjørner for at tjekke om baggrunden allerede er gennemsigtig eller lys
+          const sampleSize = Math.max(4, Math.min(16, Math.floor(Math.min(w, h) * 0.03)));
+          const corners = [
+            [0, 0],
+            [w - sampleSize, 0],
+            [0, h - sampleSize],
+            [w - sampleSize, h - sampleSize],
+          ];
+
+          let transparentCount = 0;
+          let totalSamples = 0;
+          let bgMaxRG = 0;
+
+          for (const [cx, cy] of corners) {
+            for (let dy = 0; dy < sampleSize; dy++) {
+              for (let dx = 0; dx < sampleSize; dx++) {
+                const idx = ((cy + dy) * w + (cx + dx)) * 4;
+                const a = data[idx + 3];
+                totalSamples++;
+                if (a < 25) {
+                  transparentCount++;
+                } else {
+                  const rg = 0.5 * data[idx] + 0.5 * data[idx + 1];
+                  if (rg > bgMaxRG) bgMaxRG = rg;
+                }
+              }
+            }
+          }
+
+          // Hvis brugeren har uploadet en færdig PNG med gennemsigtig baggrund, vises den direkte
+          if (totalSamples > 0 && transparentCount / totalSamples > 0.5) {
+            targetImg.src = img.src;
+            revealLogo();
+            return;
+          }
+
+          // Hvis billedet har en helt hvid/lys baggrund, smeltes baggrunden ind uden filter
+          if (bgMaxRG > 205) {
+            targetImg.style.filter = 'none';
+            targetImg.classList.add('mix-blend-multiply');
+            targetImg.src = img.src;
+            revealLogo();
+            return;
+          }
+
+          // Udtræk selve de lyse KA-streger og fjern den mørke baggrund + svag glød
+          const low = Math.min(175, bgMaxRG + 38);
+          const high = Math.min(240, low + 68);
+          const span = Math.max(1, high - low);
+
+          const alphas = new Uint8ClampedArray(w * h);
+          let minX = w;
+          let minY = h;
+          let maxX = -1;
+          let maxY = -1;
+
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const p = y * w + x;
+              const idx = p * 4;
+              const val = 0.5 * data[idx] + 0.5 * data[idx + 1];
+              if (val > low) {
+                let t = Math.min(1, (val - low) / span);
+                t = t * t * (3 - 2 * t);
+                const aOut = Math.round(t * 255);
+                alphas[p] = aOut;
+                if (aOut > 18) {
+                  if (x < minX) minX = x;
+                  if (x > maxX) maxX = x;
+                  if (y < minY) minY = y;
+                  if (y > maxY) maxY = y;
+                }
+              }
+            }
+          }
+
+          if (maxX < minX || maxY < minY) {
+            targetImg.classList.add('hidden');
+            return;
+          }
+
+          const pad = 12;
+          const cropX = Math.max(0, minX - pad);
+          const cropY = Math.max(0, minY - pad);
+          const cropW = Math.min(w - cropX, maxX - minX + 1 + pad * 2);
+          const cropH = Math.min(h - cropY, maxY - minY + 1 + pad * 2);
+
+          // Tegn den beskårne guld-version som ægte transparent PNG
+          const outCanvas = document.createElement('canvas');
+          outCanvas.width = cropW;
+          outCanvas.height = cropH;
+          const outCtx = outCanvas.getContext('2d');
+          if (!outCtx) throw new Error('No output 2D context');
+
+          const outData = outCtx.createImageData(cropW, cropH);
+          const od = outData.data;
+
+          for (let y = 0; y < cropH; y++) {
+            const sy = cropY + y;
+            for (let x = 0; x < cropW; x++) {
+              const sx = cropX + x;
+              const sp = sy * w + sx;
+              const aOut = alphas[sp];
+              if (aOut === 0) continue;
+
+              const si = sp * 4;
+              const di = (y * cropW + x) * 4;
+              const val = 0.5 * data[si] + 0.5 * data[si + 1];
+              const shine = Math.max(0, (val - 195) / 60);
+              const u = (x / cropW) * 0.65 + (y / cropH) * 0.35;
+              const [gr, gg, gb] = sampleGold(u);
+
+              od[di] = Math.min(242, Math.round(gr + shine * 20));
+              od[di + 1] = Math.min(206, Math.round(gg + shine * 18));
+              od[di + 2] = Math.min(108, Math.round(gb + shine * 16));
+              od[di + 3] = aOut;
+            }
+          }
+
+          outCtx.putImageData(outData, 0, 0);
+          targetImg.src = outCanvas.toDataURL('image/png');
+          revealLogo();
+        } catch (err) {
+          // Fallback hvis browseren blokerer pixel-læsning lokalt
+          targetImg.style.filter = 'none';
+          targetImg.classList.add('rounded-xl', 'border', 'border-goldDeep/35', 'shadow-sm');
+          targetImg.src = img.src;
+          revealLogo();
+        }
+      }
+
+      function tryNext() {
+        if (index >= candidates.length) {
+          targetImg.classList.add('hidden');
+          return;
+        }
+        const src = candidates[index++];
+        const loader = new Image();
+        loader.decoding = 'async';
+        loader.onload = () => processLoadedImage(loader);
+        loader.onerror = tryNext;
+        loader.src = src;
+      }
+
+      tryNext();
+    }
+
+    /**
      * Initialiserer alle knapper, formularer, video og kalender når siden er klar
      */
     document.addEventListener('DOMContentLoaded', () => {
@@ -1284,10 +1490,11 @@
         });
       }
 
-      // Start nedtælling og baggrunds-lysglimt
+      // Start nedtælling, baggrunds-lysglimt og KA-guldlogo
       updateCountdown();
       setInterval(updateCountdown, 1000);
       initSparkles();
+      initGoldKaLogo();
     });
   </script>
 </body>
