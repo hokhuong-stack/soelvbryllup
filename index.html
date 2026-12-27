@@ -73,14 +73,17 @@
     }
 
     /* =========================================================================
-       BAROK-GATEFOLD KONVOLUT (100% TÆTSLUTTENDE SØLVBRYLLUP-DESIGN)
+       BAROK-GATEFOLD KONVOLUT (100% TÆTSLUTTENDE SØLVBRYLLUP-DESIGN + 3D WOW)
        ========================================================================= */
     .gatefold-cover {
       position: fixed;
       inset: 0;
       z-index: 50;
       overflow: hidden;
-      background: #EFECE4;
+      background: #FAF8F4;
+      perspective: 2000px;
+      perspective: max(1800px, 150vw);
+      -webkit-perspective: max(1800px, 150vw);
       transition: opacity 0.7s ease, visibility 0.7s ease;
     }
 
@@ -93,42 +96,180 @@
       display: none;
     }
 
-    /* Venstre og højre tætsluttende barok-døre (50.5% bredde så der aldrig er sprække i midten) */
+    /* Varmt gyldent lys inde fra konvolutten, som flyder ud og falder til ro i den lyse pause */
+    .gatefold-inner-glow {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 253, 246, 1) 0%,
+        rgba(255, 241, 194, 0.85) 28%,
+        rgba(245, 215, 127, 0.36) 56%,
+        rgba(250, 248, 244, 0) 82%
+      );
+      transform: scale(0.7);
+      transition: opacity 0.8s ease, transform 1.2s ease;
+    }
+
+    .gatefold-cover.stage-open .gatefold-inner-glow {
+      animation: innerGlowBloom 2.45s cubic-bezier(0.22, 0.8, 0.25, 1) forwards;
+    }
+
+    @keyframes innerGlowBloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.65);
+      }
+      32% {
+        opacity: 1;
+        transform: scale(1.18);
+      }
+      72% {
+        opacity: 0.72;
+        transform: scale(1.38);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.55);
+      }
+    }
+
+    /* Venstre og højre tætsluttende barok-døre (åbner ud mod gæsten i 3D) */
     .gatefold-door {
       position: absolute;
       top: 0;
       bottom: 0;
       width: 50.5%;
+      z-index: 12;
+      overflow: hidden;
       border: none;
       padding: 0;
       margin: 0;
       background: linear-gradient(170deg, #F9F7F2 0%, #F1EEE6 52%, #E8E3D9 100%);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       will-change: transform, opacity;
-      transition: transform 2.4s cubic-bezier(0.22, 0.85, 0.32, 1), opacity 1.1s ease 1.2s;
+      transition: transform 0.85s ease, opacity 0.45s ease;
     }
 
     .gatefold-door-left {
       left: 0;
+      transform-origin: left center;
       border-right: 1px solid rgba(156, 163, 175, 0.45);
       box-shadow: inset -12px 0 24px -16px rgba(46, 50, 56, 0.14);
     }
 
     .gatefold-door-right {
       right: 0;
+      transform-origin: right center;
       border-left: 1px solid rgba(156, 163, 175, 0.45);
       box-shadow: inset 12px 0 24px -16px rgba(46, 50, 56, 0.14);
     }
 
-    /* Fase 3: Dørene glider roligt og herskabeligt til hver sin side */
+    /* Gylden kantglød langs midtersamlingen på dørene */
+    .gatefold-door::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 28px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .gatefold-door-left::before {
+      right: 0;
+      background: linear-gradient(to left, rgba(255, 240, 184, 0.72), transparent);
+    }
+
+    .gatefold-door-right::before {
+      left: 0;
+      background: linear-gradient(to right, rgba(255, 240, 184, 0.72), transparent);
+    }
+
+    .gatefold-cover.stage-shimmer .gatefold-door::before,
+    .gatefold-cover.stage-seal-out .gatefold-door::before,
+    .gatefold-cover.stage-open .gatefold-door::before {
+      opacity: 1;
+    }
+
+    /* Silkeagtigt diagonalt guld-folieskær, der fejer symmetrisk ud fra midten */
+    .gatefold-door::after {
+      content: '';
+      position: absolute;
+      inset: -15% -40%;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(
+        112deg,
+        transparent 28%,
+        rgba(255, 248, 222, 0.12) 40%,
+        rgba(255, 246, 206, 0.78) 50%,
+        rgba(245, 215, 127, 0.36) 58%,
+        transparent 70%
+      );
+    }
+
+    .gatefold-door-left::after {
+      transform: translateX(115%);
+    }
+
+    .gatefold-door-right::after {
+      transform: translateX(-115%);
+      background: linear-gradient(
+        -112deg,
+        transparent 28%,
+        rgba(255, 248, 222, 0.12) 40%,
+        rgba(255, 246, 206, 0.78) 50%,
+        rgba(245, 215, 127, 0.36) 58%,
+        transparent 70%
+      );
+    }
+
+    .gatefold-cover.stage-shimmer .gatefold-door-left::after {
+      animation: doorSheenLeft 1.3s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+    }
+
+    .gatefold-cover.stage-shimmer .gatefold-door-right::after {
+      animation: doorSheenRight 1.3s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+    }
+
+    @keyframes doorSheenLeft {
+      0% { transform: translateX(115%); opacity: 0; }
+      18% { opacity: 0.95; }
+      75% { opacity: 0.75; }
+      100% { transform: translateX(-135%); opacity: 0; }
+    }
+
+    @keyframes doorSheenRight {
+      0% { transform: translateX(-115%); opacity: 0; }
+      18% { opacity: 0.95; }
+      75% { opacity: 0.75; }
+      100% { transform: translateX(135%); opacity: 0; }
+    }
+
+    /* Fase 3: Dørene svinger roligt og herskabeligt op i ægte 3D som fløjdøre */
+    .gatefold-cover.stage-open .gatefold-door {
+      transition: transform 1.95s cubic-bezier(0.22, 0.78, 0.24, 1) 0.12s, opacity 0.65s ease 1.35s, box-shadow 1s ease;
+    }
+
     .gatefold-cover.stage-open .gatefold-door-left {
-      transform: translate3d(-104%, 0, 0);
+      transform: rotateY(-112deg);
+      opacity: 0;
+      box-shadow: inset -28px 0 48px -18px rgba(46, 50, 56, 0.24);
     }
 
     .gatefold-cover.stage-open .gatefold-door-right {
-      transform: translate3d(104%, 0, 0);
+      transform: rotateY(112deg);
+      opacity: 0;
+      box-shadow: inset 28px 0 48px -18px rgba(46, 50, 56, 0.24);
     }
 
-    /* Øverste og nederste trekantede kuvertklapper med diskrete sølvkanter */
+    /* Øverste og nederste trekantede kuvertklapper, der folder sig ud i 3D */
     .gatefold-flap-top,
     .gatefold-flap-bottom {
       position: absolute;
@@ -136,12 +277,15 @@
       right: 0;
       pointer-events: none;
       z-index: 24;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       will-change: transform, opacity;
-      transition: transform 2.4s cubic-bezier(0.22, 0.85, 0.32, 1), opacity 1.3s ease 0.6s;
+      transition: transform 0.8s ease, opacity 0.45s ease;
     }
 
     .gatefold-flap-top {
       top: 0;
+      transform-origin: top center;
       height: 22vh;
       max-height: 210px;
       min-height: 120px;
@@ -150,23 +294,123 @@
 
     .gatefold-flap-bottom {
       bottom: 0;
+      transform-origin: bottom center;
       height: 18vh;
       max-height: 170px;
       min-height: 100px;
       filter: drop-shadow(0 -6px 12px rgba(46, 50, 56, 0.08));
     }
 
+    .gatefold-cover.stage-shimmer .gatefold-flap-top polyline,
+    .gatefold-cover.stage-seal-out .gatefold-flap-top polyline,
+    .gatefold-cover.stage-open .gatefold-flap-top polyline,
+    .gatefold-cover.stage-shimmer .gatefold-flap-bottom polyline,
+    .gatefold-cover.stage-seal-out .gatefold-flap-bottom polyline,
+    .gatefold-cover.stage-open .gatefold-flap-bottom polyline {
+      stroke: #E8C563;
+      transition: stroke 1.2s ease;
+    }
+
     .gatefold-cover.stage-open .gatefold-flap-top {
-      transform: translate3d(0, -110%, 0);
+      transform: rotateX(118deg);
       opacity: 0;
+      transition: transform 1.4s cubic-bezier(0.22, 0.78, 0.24, 1), opacity 0.55s ease 0.85s;
     }
 
     .gatefold-cover.stage-open .gatefold-flap-bottom {
-      transform: translate3d(0, 110%, 0);
+      transform: rotateX(-118deg);
       opacity: 0;
+      transition: transform 1.4s cubic-bezier(0.22, 0.78, 0.24, 1), opacity 0.55s ease 0.85s;
     }
 
-    /* Fase 1 (0–500 ms): Gyldent lysglimt på 0,5 sek. fra guldseglet */
+    /* Bløde, roterende gyldne lysstråler bag seglet */
+    .gold-sunburst {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(120vw, 120vh);
+      height: max(120vw, 120vh);
+      transform: translate(-50%, -50%) scale(0.35);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 26;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 245, 204, 0.34) 0deg 8deg,
+        rgba(245, 215, 127, 0.0) 14deg 30deg
+      );
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 38%, transparent 66%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 38%, transparent 66%);
+      transition: opacity 0.75s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gatefold-cover.stage-shimmer .gold-sunburst {
+      opacity: 0.85;
+      transform: translate(-50%, -50%) scale(1.05);
+      animation: sunburstSpin 18s linear infinite;
+    }
+
+    .gatefold-cover.stage-seal-out .gold-sunburst {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.22);
+    }
+
+    .gatefold-cover.stage-open .gold-sunburst {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.55);
+      transition: opacity 1.05s ease, transform 1.2s ease;
+    }
+
+    @keyframes sunburstSpin {
+      from { transform: translate(-50%, -50%) scale(1.12) rotate(0deg); }
+      to { transform: translate(-50%, -50%) scale(1.12) rotate(360deg); }
+    }
+
+    /* Lysende lodret guldsprække, der tændes fra seglet op og ned langs midten */
+    .gold-seam-glow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      pointer-events: none;
+      z-index: 27;
+      opacity: 0;
+      transform-origin: center center;
+      transform: translateX(-50%) scaleY(0);
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 245, 200, 0) 0%,
+        rgba(255, 246, 210, 0.95) 18%,
+        #FFFFFF 50%,
+        rgba(255, 246, 210, 0.95) 82%,
+        rgba(255, 245, 200, 0) 100%
+      );
+      box-shadow:
+        0 0 10px 2px rgba(255, 246, 205, 0.95),
+        0 0 28px 8px rgba(245, 215, 127, 0.78),
+        0 0 58px 18px rgba(212, 175, 55, 0.42);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .gatefold-cover.stage-shimmer .gold-seam-glow {
+      opacity: 1;
+      transform: translateX(-50%) scaleY(1);
+    }
+
+    .gatefold-cover.stage-seal-out .gold-seam-glow {
+      opacity: 1;
+      transform: translateX(-50%) scaleY(1) scaleX(2.4);
+      transition: transform 0.55s ease, opacity 0.4s ease;
+    }
+
+    .gatefold-cover.stage-open .gold-seam-glow {
+      opacity: 0;
+      transform: translateX(-50%) scaleY(1) scaleX(26);
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s ease;
+    }
+
+    /* Fase 1: Gyldent lysglimt fra guldseglet */
     .gold-shimmer-wave {
       position: absolute;
       top: 50%;
@@ -180,15 +424,15 @@
       z-index: 28;
       background: radial-gradient(
         circle,
-        rgba(255, 250, 230, 1) 0%,
-        rgba(245, 215, 127, 0.9) 35%,
-        rgba(212, 175, 55, 0.45) 62%,
+        rgba(255, 252, 238, 1) 0%,
+        rgba(245, 215, 127, 0.92) 34%,
+        rgba(212, 175, 55, 0.48) 60%,
         transparent 78%
       );
     }
 
     .gatefold-cover.stage-shimmer .gold-shimmer-wave {
-      animation: goldRadiate 0.5s ease-out forwards;
+      animation: goldRadiate 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes goldRadiate {
@@ -196,27 +440,82 @@
         transform: translate(-50%, -50%) scale(0.35);
         opacity: 1;
       }
-      50% {
-        transform: translate(-50%, -50%) scale(4.8);
-        opacity: 0.95;
+      42% {
+        transform: translate(-50%, -50%) scale(5.4);
+        opacity: 0.96;
       }
       100% {
-        transform: translate(-50%, -50%) scale(8.2);
+        transform: translate(-50%, -50%) scale(9.2);
         opacity: 0;
       }
     }
 
-    /* Barok-filigran skifter roligt fra børstet sølv til varmt, lysende guld over 1,9 sek. */
+    /* To elegante koncentriske guld-lysbølger, der spreder sig ud fra seglet */
+    .gold-shockwave {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120px;
+      height: 120px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 29;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+      border: 2px solid rgba(255, 240, 180, 0.92);
+      box-shadow:
+        0 0 18px rgba(245, 215, 127, 0.85),
+        inset 0 0 12px rgba(255, 244, 198, 0.65);
+    }
+
+    .gold-shockwave-2 {
+      border-width: 1.5px;
+      border-color: rgba(245, 215, 127, 0.78);
+    }
+
+    .gatefold-cover.stage-shimmer .gold-shockwave-1 {
+      animation: shockwaveExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .gatefold-cover.stage-shimmer .gold-shockwave-2 {
+      animation: shockwaveExpand 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
+    }
+
+    @keyframes shockwaveExpand {
+      0% {
+        transform: translate(-50%, -50%) scale(0.75);
+        opacity: 0.98;
+      }
+      45% {
+        opacity: 0.72;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(9.5);
+        opacity: 0;
+      }
+    }
+
+    /* 60fps canvas-lag til gnistrende guldstøv, diamant-stjerner og bokeh */
+    .envelope-fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 35;
+    }
+
+    /* Barok-filigran skifter roligt fra børstet sølv til varmt, lysende guld */
     .filigree-svg,
     .top-ornament {
-      transition: filter 1.9s ease;
+      transition: filter 1.4s ease;
     }
 
     .filigree-svg path,
     .filigree-svg circle,
     .top-ornament path,
     .top-ornament circle {
-      transition: stroke 1.9s ease, fill 1.9s ease;
+      transition: stroke 1.4s ease, fill 1.4s ease;
     }
 
     .gatefold-cover.stage-shimmer .filigree-svg,
@@ -226,8 +525,8 @@
     .gatefold-cover.stage-seal-out .top-ornament,
     .gatefold-cover.stage-open .top-ornament {
       filter:
-        drop-shadow(0 0 9px rgba(245, 215, 127, 0.95))
-        drop-shadow(0 0 20px rgba(212, 175, 55, 0.72));
+        drop-shadow(0 0 11px rgba(255, 234, 155, 1))
+        drop-shadow(0 0 24px rgba(212, 175, 55, 0.85));
     }
 
     .gatefold-cover.stage-shimmer .filigree-svg path,
@@ -236,7 +535,7 @@
     .gatefold-cover.stage-shimmer .top-ornament path,
     .gatefold-cover.stage-seal-out .top-ornament path,
     .gatefold-cover.stage-open .top-ornament path {
-      stroke: #F5D77F;
+      stroke: #F8DE88;
     }
 
     .gatefold-cover.stage-shimmer .filigree-svg circle,
@@ -245,7 +544,7 @@
     .gatefold-cover.stage-shimmer .top-ornament circle,
     .gatefold-cover.stage-seal-out .top-ornament circle,
     .gatefold-cover.stage-open .top-ornament circle {
-      fill: #F5D77F;
+      fill: #F8DE88;
     }
 
     /* =========================================================================
@@ -259,6 +558,41 @@
       justify-content: center;
       pointer-events: none;
       z-index: 40;
+    }
+
+    /* Blød, åndende guldaura bag seglet, der blusser kraftigt op ved tryk */
+    .wax-seal-halo {
+      position: absolute;
+      width: 170px;
+      height: 184px;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: radial-gradient(
+        circle,
+        rgba(255, 240, 182, 0.72) 0%,
+        rgba(230, 188, 78, 0.28) 46%,
+        transparent 72%
+      );
+      animation: sealHaloPulse 3s ease-in-out infinite;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease;
+    }
+
+    @keyframes sealHaloPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.45; }
+      50% { transform: scale(1.12); opacity: 0.82; }
+    }
+
+    .gatefold-cover.stage-shimmer .wax-seal-halo {
+      animation: none;
+      transform: scale(1.75);
+      opacity: 1;
+    }
+
+    .gatefold-cover.stage-seal-out .wax-seal-halo,
+    .gatefold-cover.stage-open .wax-seal-halo {
+      animation: none;
+      transform: scale(2.8);
+      opacity: 0;
     }
 
     .wax-seal-btn {
@@ -276,24 +610,73 @@
       filter:
         drop-shadow(0 14px 18px rgba(68, 49, 10, 0.36))
         drop-shadow(0 3px 6px rgba(46, 50, 56, 0.22));
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, filter 0.7s ease;
     }
 
     .wax-seal-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
     }
 
-    /* Fase 1: Seglet pulserer blødt op mens mønstrene forvandles til guld */
+    /* Diskret levende glans, der glider hen over guldseglet inden tryk */
+    .seal-idle-sheen {
+      position: absolute;
+      inset: 11% 12%;
+      border-radius: 50%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .seal-idle-sheen::after {
+      content: '';
+      position: absolute;
+      inset: -20% -60%;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(255, 252, 232, 0.62) 50%,
+        transparent 62%
+      );
+      transform: translateX(-110%);
+      animation: sealGlint 3.8s ease-in-out infinite 1.2s;
+    }
+
+    @keyframes sealGlint {
+      0%, 68% { transform: translateX(-110%); opacity: 0; }
+      74% { opacity: 1; }
+      92% { opacity: 0.9; }
+      100% { transform: translateX(110%); opacity: 0; }
+    }
+
+    /* Fase 1: Seglet trækker sig kort ind og lyser derefter kraftigt op */
     .gatefold-cover.stage-shimmer .wax-seal-btn {
-      animation: none;
-      transform: scale(1.06);
+      animation: sealAwaken 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Fase 2: Seglet løfter sig blødt og fader ud */
+    @keyframes sealAwaken {
+      0% {
+        transform: scale(1);
+        filter: drop-shadow(0 14px 18px rgba(68, 49, 10, 0.36));
+      }
+      20% {
+        transform: scale(0.91);
+        filter: drop-shadow(0 6px 12px rgba(184, 137, 40, 0.6)) brightness(1.08);
+      }
+      60% {
+        transform: scale(1.13);
+        filter: drop-shadow(0 0 28px rgba(255, 236, 160, 1)) drop-shadow(0 0 12px rgba(245, 215, 127, 0.9)) brightness(1.22);
+      }
+      100% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 32px rgba(255, 240, 178, 1)) brightness(1.24);
+      }
+    }
+
+    /* Fase 2: Seglet løfter sig let og opløses i varmt gyldent lys */
     .gatefold-cover.stage-seal-out .wax-seal-btn,
     .gatefold-cover.stage-open .wax-seal-btn {
       animation: none;
-      transform: translateY(-28px) scale(1.16);
+      transform: translateY(-10px) scale(1.28) rotate(10deg);
+      filter: drop-shadow(0 0 46px rgba(255, 248, 210, 1)) brightness(2) blur(5px);
       opacity: 0;
       pointer-events: none;
     }
@@ -317,7 +700,7 @@
       justify-content: center;
       pointer-events: none;
       z-index: 42;
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .gatefold-cover.stage-shimmer .open-cta-wrapper,
@@ -431,8 +814,18 @@
        BAROK-GATEFOLD KONVOLUT OVERLAY (SØLVBRYLLUP + OVALT GULDSEGL)
        ========================================================================= -->
   <section id="gatefoldCover" class="gatefold-cover" aria-label="Digital sølvbryllupskonvolut">
-    <!-- Fase 1: 0,5 sek. gyldent lysglimt fra midten -->
+    <!-- Indre gyldent lys, der breder sig ud når dørene åbnes i 3D -->
+    <div class="gatefold-inner-glow" aria-hidden="true"></div>
+
+    <!-- Roterende lysstråler, lysende guldsprække, lysglimt og koncentriske bølger -->
+    <div class="gold-sunburst" aria-hidden="true"></div>
+    <div class="gold-seam-glow" aria-hidden="true"></div>
     <div class="gold-shimmer-wave" aria-hidden="true"></div>
+    <div class="gold-shockwave gold-shockwave-1" aria-hidden="true"></div>
+    <div class="gold-shockwave gold-shockwave-2" aria-hidden="true"></div>
+
+    <!-- 60fps canvas til gnistrende guldstøv og diamant-stjerner -->
+    <canvas id="envelopeFxCanvas" class="envelope-fx-canvas" aria-hidden="true"></canvas>
 
     <!-- Venstre tætsluttende dør -->
     <button
@@ -538,6 +931,7 @@
 
     <!-- CENTRERET HÅNDSTØBT, LET OVALT 3D GULD-VOKSSEGL -->
     <div class="wax-seal-wrapper">
+      <div class="wax-seal-halo" aria-hidden="true"></div>
       <button
         id="waxSealBtn"
         type="button"
@@ -626,6 +1020,9 @@
           <circle cx="65" cy="34" r="2" fill="#FFF4C8" opacity="0.8" />
           <circle cx="65" cy="110" r="2" fill="#FFF4C8" opacity="0.8" />
         </svg>
+
+        <!-- Diskret metallisk glans hen over guldseglet -->
+        <span class="seal-idle-sheen" aria-hidden="true"></span>
 
         <!-- Monogram præget oven på seglet (bruger ak-logo.png med fallback til A & K) -->
         <div
@@ -914,6 +1311,218 @@
     let userPausedMusic = false;
     let fadeIntervalId = null;
     let targetEventDate = new Date('2027-07-20T15:00:00');
+    let fxRafId = null;
+    let fxParticles = [];
+    let fxSeamEndTime = 0;
+
+    /**
+     * Tilpasser konvoluttens gnist-canvas skarpt til skærmens opløsning (inkl. iPhone Retina)
+     */
+    function resizeEnvelopeFxCanvas() {
+      const canvas = document.getElementById('envelopeFxCanvas');
+      if (!canvas) return null;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth || 390;
+      const h = window.innerHeight || 844;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    /**
+     * Udsender en bølge af glitrende guldstøv, 4-takkede diamant-stjerner og varm bokeh
+     */
+    function spawnFxBurst(cx, cy, count, speedMin, speedMax, lifeMin, lifeMax) {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const total = reduced ? Math.max(8, Math.round(count * 0.2)) : count;
+      const palette = [
+        [255, 252, 236], // Varm perlehvid
+        [250, 224, 134], // Lyst champagne-guld
+        [232, 189, 76],  // Klassisk guld
+        [212, 162, 46],  // Dybt guld
+        [226, 232, 240], // Diskret sølvglimt (sølvbryllup)
+      ];
+
+      for (let i = 0; i < total; i++) {
+        const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.55;
+        const speed = speedMin + Math.random() * (speedMax - speedMin);
+        const roll = Math.random();
+        const kind = roll < 0.34 ? 'star' : roll < 0.62 ? 'bokeh' : 'spark';
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const maxLife = lifeMin + Math.random() * (lifeMax - lifeMin);
+
+        fxParticles.push({
+          x: cx + (Math.random() - 0.5) * 18,
+          y: cy + (Math.random() - 0.5) * 18,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          drag: 0.955 + Math.random() * 0.025,
+          gravity: -0.01 + Math.random() * 0.035,
+          size: kind === 'star' ? 3.5 + Math.random() * 6.5 : kind === 'bokeh' ? 2.5 + Math.random() * 5.5 : 1.1 + Math.random() * 2.2,
+          kind,
+          color,
+          life: 0,
+          maxLife,
+          twinkleOffset: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.008 + Math.random() * 0.014,
+          rotation: Math.random() * Math.PI,
+          rotSpeed: (Math.random() - 0.5) * 0.05,
+        });
+      }
+    }
+
+    /**
+     * Drysser lette, svævende guldstjerner ud langs midtersprækken mens 3D-dørene åbner
+     */
+    function spawnSeamSparkle(w, h) {
+      const side = Math.random() < 0.5 ? -1 : 1;
+      const isStar = Math.random() < 0.38;
+      fxParticles.push({
+        x: w / 2 + (Math.random() - 0.5) * 26,
+        y: h * (0.08 + Math.random() * 0.84),
+        vx: side * (0.8 + Math.random() * 3.1),
+        vy: -0.5 + Math.random() * 1.0,
+        drag: 0.972,
+        gravity: -0.008,
+        size: isStar ? 2.8 + Math.random() * 4.8 : 1.2 + Math.random() * 2.4,
+        kind: isStar ? 'star' : 'spark',
+        color: Math.random() < 0.72 ? [250, 224, 134] : [255, 252, 238],
+        life: 0,
+        maxLife: 1100 + Math.random() * 950,
+        twinkleOffset: Math.random() * Math.PI * 2,
+        twinkleSpeed: 0.01 + Math.random() * 0.012,
+        rotation: Math.random() * Math.PI,
+        rotSpeed: (Math.random() - 0.5) * 0.04,
+      });
+    }
+
+    /**
+     * Starter eller fortsætter den bløde 60fps partikel-animation på konvolutten
+     */
+    function startEnvelopeFx() {
+      if (fxRafId) return;
+      let lastTime = performance.now();
+
+      const drawStar = (ctx, r) => {
+        ctx.beginPath();
+        const inner = r * 0.24;
+        for (let i = 0; i < 8; i++) {
+          const rad = i % 2 === 0 ? r : inner;
+          const a = (i * Math.PI) / 4;
+          const px = Math.cos(a) * rad;
+          const py = Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+      };
+
+      const step = (now) => {
+        try {
+          const dt = Math.min(34, Math.max(8, now - lastTime));
+          lastTime = now;
+          const res = resizeEnvelopeFxCanvas();
+          if (!res || !res.ctx) {
+            fxRafId = null;
+            return;
+          }
+          const { ctx, w, h } = res;
+          ctx.clearRect(0, 0, w, h);
+
+          if (now < fxSeamEndTime) {
+            const count = Math.random() < 0.65 ? 2 : 1;
+            for (let i = 0; i < count; i++) spawnSeamSparkle(w, h);
+          }
+
+          const factor = dt / 16.67;
+          for (let i = fxParticles.length - 1; i >= 0; i--) {
+            const p = fxParticles[i];
+            p.life += dt;
+            if (p.life >= p.maxLife) {
+              fxParticles.splice(i, 1);
+              continue;
+            }
+
+            const progress = p.life / p.maxLife;
+            const fadeIn = Math.min(1, progress / 0.14);
+            const fadeOut = 1 - Math.pow(Math.max(0, (progress - 0.45) / 0.55), 1.6);
+            const twinkle = 0.62 + 0.38 * Math.sin(now * p.twinkleSpeed + p.twinkleOffset);
+            const alpha = Math.max(0, Math.min(1, fadeIn * fadeOut * twinkle));
+
+            p.vx *= Math.pow(p.drag, factor);
+            p.vy = p.vy * Math.pow(p.drag, factor) + p.gravity * factor;
+            p.x += p.vx * factor;
+            p.y += p.vy * factor;
+            p.rotation += p.rotSpeed * factor;
+
+            const [r, g, b] = p.color;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.globalAlpha = alpha;
+
+            if (p.kind === 'star') {
+              ctx.rotate(p.rotation);
+              ctx.shadowColor = `rgba(245, 215, 127, ${alpha * 0.9})`;
+              ctx.shadowBlur = 10;
+              ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+              drawStar(ctx, p.size);
+            } else if (p.kind === 'bokeh') {
+              const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, p.size * 1.9);
+              grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, 0.85)`);
+              grad.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, 0.28)`);
+              grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 1.9, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          if (fxParticles.length > 0 || now < fxSeamEndTime) {
+            fxRafId = requestAnimationFrame(step);
+          } else {
+            ctx.clearRect(0, 0, w, h);
+            fxRafId = null;
+          }
+        } catch (err) {
+          fxRafId = null;
+        }
+      };
+
+      fxRafId = requestAnimationFrame(step);
+    }
+
+    /**
+     * Stopper og rydder partikel-effekten på konvolutten
+     */
+    function stopEnvelopeFx(clearCanvas = false) {
+      if (fxRafId) {
+        cancelAnimationFrame(fxRafId);
+        fxRafId = null;
+      }
+      fxSeamEndTime = 0;
+      fxParticles = [];
+      if (clearCanvas) {
+        try {
+          const canvas = document.getElementById('envelopeFxCanvas');
+          const ctx = canvas && canvas.getContext('2d');
+          if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        } catch (err) {
+          // Fejler lydløst
+        }
+      }
+    }
 
     /**
      * Rydder alle igangværende animationstimere, så replay altid starter rent
@@ -1028,10 +1637,10 @@
 
     /**
      * Åbner barok-konvolutten i 4 præcise faser:
-     * 1) 0,5 sek. lysglimt + blød gylden forvandling af alle barok-mønstre
-     * 2) Guldseglet løfter sig og fader ud
-     * 3) Venstre og højre kuvertdør glider roligt til hver sin side over 2,4 sek.
-     * 4) Coveret fjernes så gæsten kan scrolle frit i invitationskortet
+     * 1) Gyldent lysglimt, lysbølger, guldstøv, folieskær og oplyst guldsprække
+     * 2) Guldseglet løfter sig let og opløses i varmt gyldent lys og gnister
+     * 3) Klapper og døre åbner sig ud mod gæsten i ægte 3D mod en lys, rolig pause
+     * 4) Coveret fader blødt ud og afslører selve invitationskortet
      */
     function openGatefoldEnvelope() {
       const now = Date.now();
@@ -1050,25 +1659,43 @@
       if (!cover) return;
 
       clearAnimationTimers();
+      stopEnvelopeFx(true);
 
-      // Fase 1 (0 ms): 0,5 sek. lysglimt + lang, blød forvandling til varmt guld
+      const cx = (window.innerWidth || 390) / 2;
+      const cy = (window.innerHeight || 844) / 2;
+
+      // Fase 1 (0 ms): Lysglimt, koncentriske guld-bølger, guldstøv og opvågning til guld
       cover.classList.add('stage-shimmer');
+      spawnFxBurst(cx, cy, 68, 1.8, 8.6, 1250, 2350);
+      startEnvelopeFx();
 
-      // Fase 2 (1150 ms): Det ovale guldsegl løfter sig blødt og fader ud
+      // Fase 2 (1050 ms): Guldseglet opløses i gyldent lys og et ekstra pust af stjernestøv
       animationTimers.push(
         setTimeout(() => {
           cover.classList.add('stage-seal-out');
-        }, 1150)
+          spawnFxBurst(
+            (window.innerWidth || 390) / 2,
+            (window.innerHeight || 844) / 2,
+            38,
+            0.9,
+            4.8,
+            1050,
+            1950
+          );
+          startEnvelopeFx();
+        }, 1050)
       );
 
-      // Fase 3 (1550 ms): Begge kuvertdøre og klapper glider roligt til hver sin side over 2,4 sek.
+      // Fase 3 (1400 ms): Klapper og begge barok-døre åbner sig herskabeligt i 3D
       animationTimers.push(
         setTimeout(() => {
           cover.classList.add('stage-open');
-        }, 1550)
+          fxSeamEndTime = performance.now() + 1250;
+          startEnvelopeFx();
+        }, 1400)
       );
 
-      // Fase 4 (3950 ms): Coveret fader ud og skjules, og "Se kuvert igen" vises
+      // Fase 4 (3950 ms): Efter den rolige, lyse pause fader coveret blødt ud til kortet
       animationTimers.push(
         setTimeout(() => {
           cover.classList.add('is-fading-out');
@@ -1079,6 +1706,7 @@
           animationTimers.push(
             setTimeout(() => {
               cover.classList.add('is-hidden');
+              stopEnvelopeFx(true);
             }, 700)
           );
         }, 3950)
@@ -1098,6 +1726,7 @@
       if (!cover) return;
 
       clearAnimationTimers();
+      stopEnvelopeFx(true);
       window.scrollTo({ top: 0, behavior: 'instant' });
       cover.classList.remove('is-hidden');
 
